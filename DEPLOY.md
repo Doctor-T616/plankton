@@ -1,0 +1,37 @@
+# 在线部署
+
+这个项目是纯静态网页，所有图片都在浏览器本地处理，不需要后端服务器。适合部署到 GitHub Pages、Netlify 或 Cloudflare Pages。
+
+## GitHub Pages
+
+1. 将仓库推到 GitHub。
+2. 打开 GitHub 仓库的 `Settings` -> `Pages`。
+3. `Build and deployment` 选择：
+   - Source: `Deploy from a branch`
+   - Branch: `main` 或你的当前分支
+   - Folder: `/ (root)`
+4. 保存后等待部署完成。
+
+部署完成后，访问 GitHub Pages 给出的 URL，例如：
+
+```text
+https://<你的用户名>.github.io/<仓库名>/
+```
+
+## Netlify
+
+1. 新建站点，选择从 Git 仓库导入。
+2. Build command 留空。
+3. Publish directory 填 `.`。
+4. 部署完成后使用 Netlify 生成的 URL。
+
+## Cloudflare Pages
+
+1. 新建 Pages 项目，连接 Git 仓库。
+2. Framework preset 选择 `None`。
+3. Build command 留空。
+4. Build output directory 填 `.`。
+
+## 隐私说明
+
+当前版本不会把上传的图片发送到服务器；图片分割、规则识别、人工复核和导出都在浏览器端完成。

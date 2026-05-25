@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlowCam 浮游生物自动鉴定</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="处理设置">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">F</div>
+          <div>
+            <h1>FlowCam 浮游生物鉴定</h1>
+            <p>多目标分割、完整性评估、候选类群识别</p>
+          </div>
+        </div>
+
+        <label class="upload-zone" for="imageInput">
+          <input id="imageInput" type="file" accept="image/*" multiple />
+          <span class="upload-icon" aria-hidden="true">+</span>
+          <span class="upload-title">导入 FlowCam 图片</span>
+          <span class="upload-hint">支持一张照片中多个个体，PNG/JPG/BMP；TIFF 取决于浏览器</span>
+        </label>
+
+        <section class="control-group" aria-labelledby="segment-title">
+          <div class="section-heading">
+            <h2 id="segment-title">分割参数</h2>
+            <button id="autoTuneBtn" class="icon-button" type="button" title="自动估计阈值">A</button>
+          </div>
+          <label>
+            灵敏度
+            <input id="sensitivity" type="range" min="0" max="100" value="58" />
+          </label>
+          <label>
+            最小个体面积
+            <input id="minArea" type="number" min="5" max="100000" value="35" />
+          </label>
+          <label>
+            背景平滑
+            <input id="blurRadius" type="range" min="0" max="6" value="2" />
+          </label>
+          <label class="check-row">
+            <input id="includeBorder" type="checkbox" checked />
+            <span>保留边缘不完整个体</span>
+          </label>
+        </section>
+
+        <section class="control-group" aria-labelledby="taxonomy-title">
+          <div class="section-heading">
+            <h2 id="taxonomy-title">复核标签</h2>
+            <button id="addTaxonBtn" class="icon-button" type="button" title="添加标签">+</button>
+          </div>
+          <div id="taxonList" class="taxon-list"></div>
+        </section>
+
+        <section class="control-group" aria-labelledby="export-title">
+          <h2 id="export-title">导出</h2>
+          <div class="button-grid">
+            <button id="exportCsvBtn" type="button">CSV</button>
+            <button id="exportJsonBtn" type="button">JSON</button>
+          </div>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div class="status-strip" role="status">
+            <span><strong id="imageCount">0</strong> 张图</span>
+            <span><strong id="objectCount">0</strong> 个目标</span>
+            <span><strong id="reviewCount">0</strong> 待复核</span>
+          </div>
+          <div class="view-switch" aria-label="视图切换">
+            <button id="viewImageBtn" class="active" type="button">图像</button>
+            <button id="viewTableBtn" type="button">表格</button>
+            <button id="viewLibraryBtn" type="button">标注库</button>
+          </div>
+        </header>
+
+        <section id="emptyState" class="empty-state">
+          <div>
+            <h2>导入 FlowCam 照片后开始鉴定</h2>
+            <p>系统会先找出照片中的多个个体，标记破碎、贴边、重叠等低可信目标，再给出候选类群。你可以逐个修正标签并导出训练数据。</p>
+          </div>
+        </section>
+
+        <section id="imageView" class="view-panel active" aria-label="图像分析">
+          <div class="image-stage">
+            <canvas id="mainCanvas"></canvas>
+            <div id="canvasPlaceholder" class="canvas-placeholder">尚未载入图片</div>
+          </div>
+          <div class="right-panel">
+            <div class="panel-header">
+              <h2>检测目标</h2>
+              <select id="imageSelect" aria-label="选择图片"></select>
+            </div>
+            <div id="imageQueue" class="image-queue" aria-label="已导入图片"></div>
+            <div id="objectGrid" class="object-grid"></div>
+          </div>
+        </section>
+
+        <section id="tableView" class="view-panel table-panel" aria-label="检测结果表">
+          <table>
+            <thead>
+              <tr>
+                <th>图片</th>
+                <th>编号</th>
+                <th>候选类群</th>
+                <th>候选拉丁名</th>
+                <th>人工标签</th>
+                <th>人工拉丁名</th>
+                <th>置信度</th>
+                <th>完整性</th>
+                <th>面积</th>
+                <th>长宽比</th>
+                <th>圆度</th>
+                <th>状态</th>
+              </tr>
+            </thead>
+            <tbody id="resultTable"></tbody>
+          </table>
+        </section>
+
+        <section id="libraryView" class="view-panel library-panel" aria-label="标注库">
+          <div class="library-copy">
+            <h2>标注库与模型接口</h2>
+            <p>把人工复核后的 CSV 作为训练集，可训练 CNN/ViT 模型；之后将模型输出的标签和概率导入本系统替换规则识别结果。当前版本已经保存了每个单体的裁剪图、形态特征和人工标签。</p>
+          </div>
+          <input id="speciesSearch" class="species-search" type="search" placeholder="搜索本地物种库：中文名、拉丁名、形态特征" />
+          <div id="speciesList" class="species-list"></div>
+          <div id="libraryStats" class="library-stats"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="objectCardTemplate">
+      <article class="object-card">
+        <button class="crop-button" type="button">
+          <canvas class="crop-canvas" width="132" height="96"></canvas>
+        </button>
+        <div class="object-meta">
+          <div>
+            <strong class="object-title"></strong>
+            <span class="object-flags"></span>
+          </div>
+          <select class="label-select" aria-label="人工标签"></select>
+        </div>
+        <div class="meter" aria-hidden="true"><span></span></div>
+      </article>
+    </template>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
