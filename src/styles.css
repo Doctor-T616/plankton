@@ -534,6 +534,59 @@ th {
   background: #fff;
 }
 
+.dataset-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.dataset-summary {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid rgba(15, 118, 110, 0.22);
+  border-radius: 8px;
+  background: #f7fbf9;
+}
+
+.dataset-summary strong,
+.dataset-summary span,
+.dataset-summary p {
+  display: block;
+}
+
+.dataset-summary strong {
+  font-size: 16px;
+}
+
+.dataset-summary span,
+.dataset-summary p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.dataset-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.dataset-groups span {
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: #31413a;
+  font-size: 12px;
+}
+
+.dataset-samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
 .species-list,
 .library-stats {
   display: grid;
@@ -543,6 +596,7 @@ th {
 
 .library-stat,
 .species-card,
+.dataset-card,
 .muted-box {
   padding: 16px;
   border: 1px solid var(--line);
@@ -550,18 +604,22 @@ th {
   background: #fff;
 }
 
-.species-card {
+.species-card,
+.dataset-card {
   display: grid;
   gap: 8px;
 }
 
 .species-card strong,
-.species-card span {
+.species-card span,
+.dataset-card strong,
+.dataset-card span {
   display: block;
 }
 
 .species-card span,
-.species-card p {
+.species-card p,
+.dataset-card span {
   color: var(--muted);
   font-size: 12px;
   line-height: 1.5;
@@ -569,6 +627,27 @@ th {
 
 .species-card p {
   margin: 0;
+}
+
+.sample-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.sample-strip img {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  object-fit: contain;
+  background: #f8fafc;
+}
+
+.sample-strip.empty {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .library-stat strong {

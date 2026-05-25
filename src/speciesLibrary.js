@@ -9,6 +9,16 @@ export async function loadSpeciesLibrary(path = "./data/species.csv") {
   }
 }
 
+export async function loadDatasetLibrary(path = "./data/dataset_2014.json") {
+  try {
+    const response = await fetch(path);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return await response.json();
+  } catch {
+    return null;
+  }
+}
+
 export function parseSpeciesCsv(text) {
   const rows = parseCsv(text.trim());
   if (rows.length < 2) return [];

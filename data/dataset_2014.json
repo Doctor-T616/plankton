@@ -1,0 +1,1405 @@
+{
+  "dataset_id": "ifcb_2014",
+  "name": "IFCB 2014 plankton image dataset",
+  "local_root": "数据集/2014",
+  "class_count": 103,
+  "image_count": 329832,
+  "sample_policy": "up to 3 representative images per class copied for web display",
+  "classes": [
+    {
+      "label": "Akashiwo",
+      "species_id": "ifcb2014_akashiwo",
+      "scientific_name": "Akashiwo",
+      "major_group": "甲藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 1,
+      "local_path": "数据集/2014/Akashiwo",
+      "sample_images": [
+        "public/dataset_samples/2014/akashiwo/01.png"
+      ]
+    },
+    {
+      "label": "amoeba",
+      "species_id": "ifcb2014_amoeba",
+      "scientific_name": "amoeba",
+      "major_group": "变形虫",
+      "taxonomic_rank": "morphotype",
+      "image_count": 71,
+      "local_path": "数据集/2014/amoeba",
+      "sample_images": [
+        "public/dataset_samples/2014/amoeba/01.png",
+        "public/dataset_samples/2014/amoeba/02.png",
+        "public/dataset_samples/2014/amoeba/03.png"
+      ]
+    },
+    {
+      "label": "Amphidinium_sp",
+      "species_id": "ifcb2014_amphidinium_sp",
+      "scientific_name": "Amphidinium sp",
+      "major_group": "甲藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 66,
+      "local_path": "数据集/2014/Amphidinium_sp",
+      "sample_images": [
+        "public/dataset_samples/2014/amphidinium_sp/01.png",
+        "public/dataset_samples/2014/amphidinium_sp/02.png",
+        "public/dataset_samples/2014/amphidinium_sp/03.png"
+      ]
+    },
+    {
+      "label": "Asterionellopsis",
+      "species_id": "ifcb2014_asterionellopsis",
+      "scientific_name": "Asterionellopsis",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 128,
+      "local_path": "数据集/2014/Asterionellopsis",
+      "sample_images": [
+        "public/dataset_samples/2014/asterionellopsis/01.png",
+        "public/dataset_samples/2014/asterionellopsis/02.png",
+        "public/dataset_samples/2014/asterionellopsis/03.png"
+      ]
+    },
+    {
+      "label": "Bacillaria",
+      "species_id": "ifcb2014_bacillaria",
+      "scientific_name": "Bacillaria",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 0,
+      "local_path": "数据集/2014/Bacillaria",
+      "sample_images": []
+    },
+    {
+      "label": "bad",
+      "species_id": "ifcb2014_bad",
+      "scientific_name": "Low-quality image",
+      "major_group": "低质量/排除",
+      "taxonomic_rank": "non_taxon",
+      "image_count": 10,
+      "local_path": "数据集/2014/bad",
+      "sample_images": [
+        "public/dataset_samples/2014/bad/01.png",
+        "public/dataset_samples/2014/bad/02.png",
+        "public/dataset_samples/2014/bad/03.png"
+      ]
+    },
+    {
+      "label": "bead",
+      "species_id": "ifcb2014_bead",
+      "scientific_name": "bead",
+      "major_group": "校准珠/伪影",
+      "taxonomic_rank": "non_taxon",
+      "image_count": 17,
+      "local_path": "数据集/2014/bead",
+      "sample_images": [
+        "public/dataset_samples/2014/bead/01.png",
+        "public/dataset_samples/2014/bead/02.png",
+        "public/dataset_samples/2014/bead/03.png"
+      ]
+    },
+    {
+      "label": "Bidulphia",
+      "species_id": "ifcb2014_bidulphia",
+      "scientific_name": "Bidulphia",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 0,
+      "local_path": "数据集/2014/Bidulphia",
+      "sample_images": []
+    },
+    {
+      "label": "bubble",
+      "species_id": "ifcb2014_bubble",
+      "scientific_name": "bubble",
+      "major_group": "气泡/伪影",
+      "taxonomic_rank": "non_taxon",
+      "image_count": 0,
+      "local_path": "数据集/2014/bubble",
+      "sample_images": []
+    },
+    {
+      "label": "Cerataulina",
+      "species_id": "ifcb2014_cerataulina",
+      "scientific_name": "Cerataulina",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 412,
+      "local_path": "数据集/2014/Cerataulina",
+      "sample_images": [
+        "public/dataset_samples/2014/cerataulina/01.png",
+        "public/dataset_samples/2014/cerataulina/02.png",
+        "public/dataset_samples/2014/cerataulina/03.png"
+      ]
+    },
+    {
+      "label": "Cerataulina_flagellate",
+      "species_id": "ifcb2014_cerataulina_flagellate",
+      "scientific_name": "Cerataulina flagellate",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 5,
+      "local_path": "数据集/2014/Cerataulina_flagellate",
+      "sample_images": [
+        "public/dataset_samples/2014/cerataulina_flagellate/01.png",
+        "public/dataset_samples/2014/cerataulina_flagellate/02.png",
+        "public/dataset_samples/2014/cerataulina_flagellate/03.png"
+      ]
+    },
+    {
+      "label": "Ceratium",
+      "species_id": "ifcb2014_ceratium",
+      "scientific_name": "Ceratium",
+      "major_group": "甲藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 6,
+      "local_path": "数据集/2014/Ceratium",
+      "sample_images": [
+        "public/dataset_samples/2014/ceratium/01.png",
+        "public/dataset_samples/2014/ceratium/02.png",
+        "public/dataset_samples/2014/ceratium/03.png"
+      ]
+    },
+    {
+      "label": "Chaetoceros",
+      "species_id": "ifcb2014_chaetoceros",
+      "scientific_name": "Chaetoceros",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 1871,
+      "local_path": "数据集/2014/Chaetoceros",
+      "sample_images": [
+        "public/dataset_samples/2014/chaetoceros/01.png",
+        "public/dataset_samples/2014/chaetoceros/02.png",
+        "public/dataset_samples/2014/chaetoceros/03.png"
+      ]
+    },
+    {
+      "label": "Chaetoceros_didymus",
+      "species_id": "ifcb2014_chaetoceros_didymus",
+      "scientific_name": "Chaetoceros didymus",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 11,
+      "local_path": "数据集/2014/Chaetoceros_didymus",
+      "sample_images": [
+        "public/dataset_samples/2014/chaetoceros_didymus/01.png",
+        "public/dataset_samples/2014/chaetoceros_didymus/02.png",
+        "public/dataset_samples/2014/chaetoceros_didymus/03.png"
+      ]
+    },
+    {
+      "label": "Chaetoceros_didymus_flagellate",
+      "species_id": "ifcb2014_chaetoceros_didymus_flagellate",
+      "scientific_name": "Chaetoceros didymus flagellate",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 1,
+      "local_path": "数据集/2014/Chaetoceros_didymus_flagellate",
+      "sample_images": [
+        "public/dataset_samples/2014/chaetoceros_didymus_flagellate/01.png"
+      ]
+    },
+    {
+      "label": "Chaetoceros_flagellate",
+      "species_id": "ifcb2014_chaetoceros_flagellate",
+      "scientific_name": "Chaetoceros flagellate",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 4,
+      "local_path": "数据集/2014/Chaetoceros_flagellate",
+      "sample_images": [
+        "public/dataset_samples/2014/chaetoceros_flagellate/01.png",
+        "public/dataset_samples/2014/chaetoceros_flagellate/02.png",
+        "public/dataset_samples/2014/chaetoceros_flagellate/03.png"
+      ]
+    },
+    {
+      "label": "Chaetoceros_other",
+      "species_id": "ifcb2014_chaetoceros_other",
+      "scientific_name": "Chaetoceros other",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 9,
+      "local_path": "数据集/2014/Chaetoceros_other",
+      "sample_images": [
+        "public/dataset_samples/2014/chaetoceros_other/01.png",
+        "public/dataset_samples/2014/chaetoceros_other/02.png",
+        "public/dataset_samples/2014/chaetoceros_other/03.png"
+      ]
+    },
+    {
+      "label": "Chaetoceros_pennate",
+      "species_id": "ifcb2014_chaetoceros_pennate",
+      "scientific_name": "Chaetoceros pennate",
+      "major_group": "硅藻",
+      "taxonomic_rank": "morphotype",
+      "image_count": 6,
+      "local_path": "数据集/2014/Chaetoceros_pennate",
+      "sample_images": [
+        "public/dataset_samples/2014/chaetoceros_pennate/01.png",
+        "public/dataset_samples/2014/chaetoceros_pennate/02.png",
+        "public/dataset_samples/2014/chaetoceros_pennate/03.png"
+      ]
+    },
+    {
+      "label": "Chrysochromulina",
+      "species_id": "ifcb2014_chrysochromulina",
+      "scientific_name": "Chrysochromulina",
+      "major_group": "金藻/定鞭藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 48,
+      "local_path": "数据集/2014/Chrysochromulina",
+      "sample_images": [
+        "public/dataset_samples/2014/chrysochromulina/01.png",
+        "public/dataset_samples/2014/chrysochromulina/02.png",
+        "public/dataset_samples/2014/chrysochromulina/03.png"
+      ]
+    },
+    {
+      "label": "Ciliate_mix",
+      "species_id": "ifcb2014_ciliate_mix",
+      "scientific_name": "Ciliate mix",
+      "major_group": "混合类群",
+      "taxonomic_rank": "mixed",
+      "image_count": 1074,
+      "local_path": "数据集/2014/Ciliate_mix",
+      "sample_images": [
+        "public/dataset_samples/2014/ciliate_mix/01.png",
+        "public/dataset_samples/2014/ciliate_mix/02.png",
+        "public/dataset_samples/2014/ciliate_mix/03.png"
+      ]
+    },
+    {
+      "label": "clusterflagellate",
+      "species_id": "ifcb2014_clusterflagellate",
+      "scientific_name": "clusterflagellate",
+      "major_group": "鞭毛藻",
+      "taxonomic_rank": "morphotype",
+      "image_count": 7,
+      "local_path": "数据集/2014/clusterflagellate",
+      "sample_images": [
+        "public/dataset_samples/2014/clusterflagellate/01.png",
+        "public/dataset_samples/2014/clusterflagellate/02.png",
+        "public/dataset_samples/2014/clusterflagellate/03.png"
+      ]
+    },
+    {
+      "label": "Cochlodinium",
+      "species_id": "ifcb2014_cochlodinium",
+      "scientific_name": "Cochlodinium",
+      "major_group": "甲藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 4,
+      "local_path": "数据集/2014/Cochlodinium",
+      "sample_images": [
+        "public/dataset_samples/2014/cochlodinium/01.png",
+        "public/dataset_samples/2014/cochlodinium/02.png",
+        "public/dataset_samples/2014/cochlodinium/03.png"
+      ]
+    },
+    {
+      "label": "Corethron",
+      "species_id": "ifcb2014_corethron",
+      "scientific_name": "Corethron",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 447,
+      "local_path": "数据集/2014/Corethron",
+      "sample_images": [
+        "public/dataset_samples/2014/corethron/01.png",
+        "public/dataset_samples/2014/corethron/02.png",
+        "public/dataset_samples/2014/corethron/03.png"
+      ]
+    },
+    {
+      "label": "Coscinodiscus",
+      "species_id": "ifcb2014_coscinodiscus",
+      "scientific_name": "Coscinodiscus",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 17,
+      "local_path": "数据集/2014/Coscinodiscus",
+      "sample_images": [
+        "public/dataset_samples/2014/coscinodiscus/01.png",
+        "public/dataset_samples/2014/coscinodiscus/02.png",
+        "public/dataset_samples/2014/coscinodiscus/03.png"
+      ]
+    },
+    {
+      "label": "Cylindrotheca",
+      "species_id": "ifcb2014_cylindrotheca",
+      "scientific_name": "Cylindrotheca",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 2345,
+      "local_path": "数据集/2014/Cylindrotheca",
+      "sample_images": [
+        "public/dataset_samples/2014/cylindrotheca/01.png",
+        "public/dataset_samples/2014/cylindrotheca/02.png",
+        "public/dataset_samples/2014/cylindrotheca/03.png"
+      ]
+    },
+    {
+      "label": "DactFragCerataul",
+      "species_id": "ifcb2014_dactfragcerataul",
+      "scientific_name": "DactFragCerataul",
+      "major_group": "2014 IFCB 类群",
+      "taxonomic_rank": "morphotype",
+      "image_count": 175,
+      "local_path": "数据集/2014/DactFragCerataul",
+      "sample_images": [
+        "public/dataset_samples/2014/dactfragcerataul/01.png",
+        "public/dataset_samples/2014/dactfragcerataul/02.png",
+        "public/dataset_samples/2014/dactfragcerataul/03.png"
+      ]
+    },
+    {
+      "label": "Dactyliosolen",
+      "species_id": "ifcb2014_dactyliosolen",
+      "scientific_name": "Dactyliosolen",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 532,
+      "local_path": "数据集/2014/Dactyliosolen",
+      "sample_images": [
+        "public/dataset_samples/2014/dactyliosolen/01.png",
+        "public/dataset_samples/2014/dactyliosolen/02.png",
+        "public/dataset_samples/2014/dactyliosolen/03.png"
+      ]
+    },
+    {
+      "label": "Delphineis",
+      "species_id": "ifcb2014_delphineis",
+      "scientific_name": "Delphineis",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 55,
+      "local_path": "数据集/2014/Delphineis",
+      "sample_images": [
+        "public/dataset_samples/2014/delphineis/01.png",
+        "public/dataset_samples/2014/delphineis/02.png",
+        "public/dataset_samples/2014/delphineis/03.png"
+      ]
+    },
+    {
+      "label": "detritus",
+      "species_id": "ifcb2014_detritus",
+      "scientific_name": "Detritus",
+      "major_group": "碎片/残体",
+      "taxonomic_rank": "non_taxon",
+      "image_count": 36346,
+      "local_path": "数据集/2014/detritus",
+      "sample_images": [
+        "public/dataset_samples/2014/detritus/01.png",
+        "public/dataset_samples/2014/detritus/02.png",
+        "public/dataset_samples/2014/detritus/03.png"
+      ]
+    },
+    {
+      "label": "diatom_flagellate",
+      "species_id": "ifcb2014_diatom_flagellate",
+      "scientific_name": "diatom flagellate",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 24,
+      "local_path": "数据集/2014/diatom_flagellate",
+      "sample_images": [
+        "public/dataset_samples/2014/diatom_flagellate/01.png",
+        "public/dataset_samples/2014/diatom_flagellate/02.png",
+        "public/dataset_samples/2014/diatom_flagellate/03.png"
+      ]
+    },
+    {
+      "label": "Dictyocha",
+      "species_id": "ifcb2014_dictyocha",
+      "scientific_name": "Dictyocha",
+      "major_group": "硅鞭藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 61,
+      "local_path": "数据集/2014/Dictyocha",
+      "sample_images": [
+        "public/dataset_samples/2014/dictyocha/01.png",
+        "public/dataset_samples/2014/dictyocha/02.png",
+        "public/dataset_samples/2014/dictyocha/03.png"
+      ]
+    },
+    {
+      "label": "Didinium_sp",
+      "species_id": "ifcb2014_didinium_sp",
+      "scientific_name": "Didinium sp",
+      "major_group": "纤毛虫",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 7,
+      "local_path": "数据集/2014/Didinium_sp",
+      "sample_images": [
+        "public/dataset_samples/2014/didinium_sp/01.png",
+        "public/dataset_samples/2014/didinium_sp/02.png",
+        "public/dataset_samples/2014/didinium_sp/03.png"
+      ]
+    },
+    {
+      "label": "dino30",
+      "species_id": "ifcb2014_dino30",
+      "scientific_name": "dino30",
+      "major_group": "甲藻",
+      "taxonomic_rank": "morphotype",
+      "image_count": 3816,
+      "local_path": "数据集/2014/dino30",
+      "sample_images": [
+        "public/dataset_samples/2014/dino30/01.png",
+        "public/dataset_samples/2014/dino30/02.png",
+        "public/dataset_samples/2014/dino30/03.png"
+      ]
+    },
+    {
+      "label": "dino_large1",
+      "species_id": "ifcb2014_dino_large1",
+      "scientific_name": "dino large1",
+      "major_group": "甲藻",
+      "taxonomic_rank": "morphotype",
+      "image_count": 5,
+      "local_path": "数据集/2014/dino_large1",
+      "sample_images": [
+        "public/dataset_samples/2014/dino_large1/01.png",
+        "public/dataset_samples/2014/dino_large1/02.png",
+        "public/dataset_samples/2014/dino_large1/03.png"
+      ]
+    },
+    {
+      "label": "Dinobryon",
+      "species_id": "ifcb2014_dinobryon",
+      "scientific_name": "Dinobryon",
+      "major_group": "金藻/硅鞭藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 588,
+      "local_path": "数据集/2014/Dinobryon",
+      "sample_images": [
+        "public/dataset_samples/2014/dinobryon/01.png",
+        "public/dataset_samples/2014/dinobryon/02.png",
+        "public/dataset_samples/2014/dinobryon/03.png"
+      ]
+    },
+    {
+      "label": "Dinophysis",
+      "species_id": "ifcb2014_dinophysis",
+      "scientific_name": "Dinophysis",
+      "major_group": "甲藻",
+      "taxonomic_rank": "morphotype",
+      "image_count": 13,
+      "local_path": "数据集/2014/Dinophysis",
+      "sample_images": [
+        "public/dataset_samples/2014/dinophysis/01.png",
+        "public/dataset_samples/2014/dinophysis/02.png",
+        "public/dataset_samples/2014/dinophysis/03.png"
+      ]
+    },
+    {
+      "label": "Ditylum",
+      "species_id": "ifcb2014_ditylum",
+      "scientific_name": "Ditylum",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 217,
+      "local_path": "数据集/2014/Ditylum",
+      "sample_images": [
+        "public/dataset_samples/2014/ditylum/01.png",
+        "public/dataset_samples/2014/ditylum/02.png",
+        "public/dataset_samples/2014/ditylum/03.png"
+      ]
+    },
+    {
+      "label": "Ditylum_parasite",
+      "species_id": "ifcb2014_ditylum_parasite",
+      "scientific_name": "Ditylum parasite",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 22,
+      "local_path": "数据集/2014/Ditylum_parasite",
+      "sample_images": [
+        "public/dataset_samples/2014/ditylum_parasite/01.png",
+        "public/dataset_samples/2014/ditylum_parasite/02.png",
+        "public/dataset_samples/2014/ditylum_parasite/03.png"
+      ]
+    },
+    {
+      "label": "Emiliania_huxleyi",
+      "species_id": "ifcb2014_emiliania_huxleyi",
+      "scientific_name": "Emiliania huxleyi",
+      "major_group": "颗石藻",
+      "taxonomic_rank": "species",
+      "image_count": 8,
+      "local_path": "数据集/2014/Emiliania_huxleyi",
+      "sample_images": [
+        "public/dataset_samples/2014/emiliania_huxleyi/01.png",
+        "public/dataset_samples/2014/emiliania_huxleyi/02.png",
+        "public/dataset_samples/2014/emiliania_huxleyi/03.png"
+      ]
+    },
+    {
+      "label": "Ephemera",
+      "species_id": "ifcb2014_ephemera",
+      "scientific_name": "Ephemera",
+      "major_group": "浮游动物",
+      "taxonomic_rank": "morphotype",
+      "image_count": 23,
+      "local_path": "数据集/2014/Ephemera",
+      "sample_images": [
+        "public/dataset_samples/2014/ephemera/01.png",
+        "public/dataset_samples/2014/ephemera/02.png",
+        "public/dataset_samples/2014/ephemera/03.png"
+      ]
+    },
+    {
+      "label": "Eucampia",
+      "species_id": "ifcb2014_eucampia",
+      "scientific_name": "Eucampia",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 44,
+      "local_path": "数据集/2014/Eucampia",
+      "sample_images": [
+        "public/dataset_samples/2014/eucampia/01.png",
+        "public/dataset_samples/2014/eucampia/02.png",
+        "public/dataset_samples/2014/eucampia/03.png"
+      ]
+    },
+    {
+      "label": "Euglena",
+      "species_id": "ifcb2014_euglena",
+      "scientific_name": "Euglena",
+      "major_group": "裸藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 19,
+      "local_path": "数据集/2014/Euglena",
+      "sample_images": [
+        "public/dataset_samples/2014/euglena/01.png",
+        "public/dataset_samples/2014/euglena/02.png",
+        "public/dataset_samples/2014/euglena/03.png"
+      ]
+    },
+    {
+      "label": "Euplotes_sp",
+      "species_id": "ifcb2014_euplotes_sp",
+      "scientific_name": "Euplotes sp",
+      "major_group": "纤毛虫",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 3,
+      "local_path": "数据集/2014/Euplotes_sp",
+      "sample_images": [
+        "public/dataset_samples/2014/euplotes_sp/01.png",
+        "public/dataset_samples/2014/euplotes_sp/02.png",
+        "public/dataset_samples/2014/euplotes_sp/03.png"
+      ]
+    },
+    {
+      "label": "flagellate_sp3",
+      "species_id": "ifcb2014_flagellate_sp3",
+      "scientific_name": "flagellate sp3",
+      "major_group": "鞭毛藻",
+      "taxonomic_rank": "morphotype",
+      "image_count": 177,
+      "local_path": "数据集/2014/flagellate_sp3",
+      "sample_images": [
+        "public/dataset_samples/2014/flagellate_sp3/01.png",
+        "public/dataset_samples/2014/flagellate_sp3/02.png",
+        "public/dataset_samples/2014/flagellate_sp3/03.png"
+      ]
+    },
+    {
+      "label": "G_delicatula_detritus",
+      "species_id": "ifcb2014_g_delicatula_detritus",
+      "scientific_name": "G delicatula detritus",
+      "major_group": "碎片/残体",
+      "taxonomic_rank": "non_taxon",
+      "image_count": 1,
+      "local_path": "数据集/2014/G_delicatula_detritus",
+      "sample_images": [
+        "public/dataset_samples/2014/g_delicatula_detritus/01.png"
+      ]
+    },
+    {
+      "label": "G_delicatula_external_parasite",
+      "species_id": "ifcb2014_g_delicatula_external_parasite",
+      "scientific_name": "G delicatula external parasite",
+      "major_group": "2014 IFCB 类群",
+      "taxonomic_rank": "morphotype",
+      "image_count": 9,
+      "local_path": "数据集/2014/G_delicatula_external_parasite",
+      "sample_images": [
+        "public/dataset_samples/2014/g_delicatula_external_parasite/01.png",
+        "public/dataset_samples/2014/g_delicatula_external_parasite/02.png",
+        "public/dataset_samples/2014/g_delicatula_external_parasite/03.png"
+      ]
+    },
+    {
+      "label": "G_delicatula_parasite",
+      "species_id": "ifcb2014_g_delicatula_parasite",
+      "scientific_name": "G delicatula parasite",
+      "major_group": "2014 IFCB 类群",
+      "taxonomic_rank": "morphotype",
+      "image_count": 57,
+      "local_path": "数据集/2014/G_delicatula_parasite",
+      "sample_images": [
+        "public/dataset_samples/2014/g_delicatula_parasite/01.png",
+        "public/dataset_samples/2014/g_delicatula_parasite/02.png",
+        "public/dataset_samples/2014/g_delicatula_parasite/03.png"
+      ]
+    },
+    {
+      "label": "Gonyaulax",
+      "species_id": "ifcb2014_gonyaulax",
+      "scientific_name": "Gonyaulax",
+      "major_group": "甲藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 0,
+      "local_path": "数据集/2014/Gonyaulax",
+      "sample_images": []
+    },
+    {
+      "label": "Guinardia_delicatula",
+      "species_id": "ifcb2014_guinardia_delicatula",
+      "scientific_name": "Guinardia delicatula",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 949,
+      "local_path": "数据集/2014/Guinardia_delicatula",
+      "sample_images": [
+        "public/dataset_samples/2014/guinardia_delicatula/01.png",
+        "public/dataset_samples/2014/guinardia_delicatula/02.png",
+        "public/dataset_samples/2014/guinardia_delicatula/03.png"
+      ]
+    },
+    {
+      "label": "Guinardia_flaccida",
+      "species_id": "ifcb2014_guinardia_flaccida",
+      "scientific_name": "Guinardia flaccida",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 43,
+      "local_path": "数据集/2014/Guinardia_flaccida",
+      "sample_images": [
+        "public/dataset_samples/2014/guinardia_flaccida/01.png",
+        "public/dataset_samples/2014/guinardia_flaccida/02.png",
+        "public/dataset_samples/2014/guinardia_flaccida/03.png"
+      ]
+    },
+    {
+      "label": "Guinardia_striata",
+      "species_id": "ifcb2014_guinardia_striata",
+      "scientific_name": "Guinardia striata",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 447,
+      "local_path": "数据集/2014/Guinardia_striata",
+      "sample_images": [
+        "public/dataset_samples/2014/guinardia_striata/01.png",
+        "public/dataset_samples/2014/guinardia_striata/02.png",
+        "public/dataset_samples/2014/guinardia_striata/03.png"
+      ]
+    },
+    {
+      "label": "Gyrodinium",
+      "species_id": "ifcb2014_gyrodinium",
+      "scientific_name": "Gyrodinium",
+      "major_group": "甲藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 58,
+      "local_path": "数据集/2014/Gyrodinium",
+      "sample_images": [
+        "public/dataset_samples/2014/gyrodinium/01.png",
+        "public/dataset_samples/2014/gyrodinium/02.png",
+        "public/dataset_samples/2014/gyrodinium/03.png"
+      ]
+    },
+    {
+      "label": "Hemiaulus",
+      "species_id": "ifcb2014_hemiaulus",
+      "scientific_name": "Hemiaulus",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 0,
+      "local_path": "数据集/2014/Hemiaulus",
+      "sample_images": []
+    },
+    {
+      "label": "Heterocapsa_triquetra",
+      "species_id": "ifcb2014_heterocapsa_triquetra",
+      "scientific_name": "Heterocapsa triquetra",
+      "major_group": "甲藻",
+      "taxonomic_rank": "species",
+      "image_count": 67,
+      "local_path": "数据集/2014/Heterocapsa_triquetra",
+      "sample_images": [
+        "public/dataset_samples/2014/heterocapsa_triquetra/01.png",
+        "public/dataset_samples/2014/heterocapsa_triquetra/02.png",
+        "public/dataset_samples/2014/heterocapsa_triquetra/03.png"
+      ]
+    },
+    {
+      "label": "Karenia",
+      "species_id": "ifcb2014_karenia",
+      "scientific_name": "Karenia",
+      "major_group": "甲藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 0,
+      "local_path": "数据集/2014/Karenia",
+      "sample_images": []
+    },
+    {
+      "label": "Katodinium_or_Torodinium",
+      "species_id": "ifcb2014_katodinium_or_torodinium",
+      "scientific_name": "Katodinium / Torodinium",
+      "major_group": "甲藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 31,
+      "local_path": "数据集/2014/Katodinium_or_Torodinium",
+      "sample_images": [
+        "public/dataset_samples/2014/katodinium_or_torodinium/01.png",
+        "public/dataset_samples/2014/katodinium_or_torodinium/02.png",
+        "public/dataset_samples/2014/katodinium_or_torodinium/03.png"
+      ]
+    },
+    {
+      "label": "kiteflagellates",
+      "species_id": "ifcb2014_kiteflagellates",
+      "scientific_name": "kiteflagellates",
+      "major_group": "鞭毛藻",
+      "taxonomic_rank": "morphotype",
+      "image_count": 4,
+      "local_path": "数据集/2014/kiteflagellates",
+      "sample_images": [
+        "public/dataset_samples/2014/kiteflagellates/01.png",
+        "public/dataset_samples/2014/kiteflagellates/02.png",
+        "public/dataset_samples/2014/kiteflagellates/03.png"
+      ]
+    },
+    {
+      "label": "Laboea_strobila",
+      "species_id": "ifcb2014_laboea_strobila",
+      "scientific_name": "Laboea strobila",
+      "major_group": "纤毛虫",
+      "taxonomic_rank": "species",
+      "image_count": 9,
+      "local_path": "数据集/2014/Laboea_strobila",
+      "sample_images": [
+        "public/dataset_samples/2014/laboea_strobila/01.png",
+        "public/dataset_samples/2014/laboea_strobila/02.png",
+        "public/dataset_samples/2014/laboea_strobila/03.png"
+      ]
+    },
+    {
+      "label": "Lauderia",
+      "species_id": "ifcb2014_lauderia",
+      "scientific_name": "Lauderia",
+      "major_group": "2014 IFCB 类群",
+      "taxonomic_rank": "morphotype",
+      "image_count": 1,
+      "local_path": "数据集/2014/Lauderia",
+      "sample_images": [
+        "public/dataset_samples/2014/lauderia/01.png"
+      ]
+    },
+    {
+      "label": "Leegaardiella_ovalis",
+      "species_id": "ifcb2014_leegaardiella_ovalis",
+      "scientific_name": "Leegaardiella ovalis",
+      "major_group": "纤毛虫",
+      "taxonomic_rank": "species",
+      "image_count": 3,
+      "local_path": "数据集/2014/Leegaardiella_ovalis",
+      "sample_images": [
+        "public/dataset_samples/2014/leegaardiella_ovalis/01.png",
+        "public/dataset_samples/2014/leegaardiella_ovalis/02.png",
+        "public/dataset_samples/2014/leegaardiella_ovalis/03.png"
+      ]
+    },
+    {
+      "label": "Leptocylindrus",
+      "species_id": "ifcb2014_leptocylindrus",
+      "scientific_name": "Leptocylindrus",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 4246,
+      "local_path": "数据集/2014/Leptocylindrus",
+      "sample_images": [
+        "public/dataset_samples/2014/leptocylindrus/01.png",
+        "public/dataset_samples/2014/leptocylindrus/02.png",
+        "public/dataset_samples/2014/leptocylindrus/03.png"
+      ]
+    },
+    {
+      "label": "Leptocylindrus_mediterraneus",
+      "species_id": "ifcb2014_leptocylindrus_mediterraneus",
+      "scientific_name": "Leptocylindrus mediterraneus",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 31,
+      "local_path": "数据集/2014/Leptocylindrus_mediterraneus",
+      "sample_images": [
+        "public/dataset_samples/2014/leptocylindrus_mediterraneus/01.png",
+        "public/dataset_samples/2014/leptocylindrus_mediterraneus/02.png",
+        "public/dataset_samples/2014/leptocylindrus_mediterraneus/03.png"
+      ]
+    },
+    {
+      "label": "Licmophora",
+      "species_id": "ifcb2014_licmophora",
+      "scientific_name": "Licmophora",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 14,
+      "local_path": "数据集/2014/Licmophora",
+      "sample_images": [
+        "public/dataset_samples/2014/licmophora/01.png",
+        "public/dataset_samples/2014/licmophora/02.png",
+        "public/dataset_samples/2014/licmophora/03.png"
+      ]
+    },
+    {
+      "label": "Mesodinium_sp",
+      "species_id": "ifcb2014_mesodinium_sp",
+      "scientific_name": "Mesodinium sp",
+      "major_group": "纤毛虫",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 107,
+      "local_path": "数据集/2014/Mesodinium_sp",
+      "sample_images": [
+        "public/dataset_samples/2014/mesodinium_sp/01.png",
+        "public/dataset_samples/2014/mesodinium_sp/02.png",
+        "public/dataset_samples/2014/mesodinium_sp/03.png"
+      ]
+    },
+    {
+      "label": "mix",
+      "species_id": "ifcb2014_mix",
+      "scientific_name": "Mixed plankton",
+      "major_group": "混合类群",
+      "taxonomic_rank": "mixed",
+      "image_count": 266156,
+      "local_path": "数据集/2014/mix",
+      "sample_images": [
+        "public/dataset_samples/2014/mix/01.png",
+        "public/dataset_samples/2014/mix/02.png",
+        "public/dataset_samples/2014/mix/03.png"
+      ]
+    },
+    {
+      "label": "mix_elongated",
+      "species_id": "ifcb2014_mix_elongated",
+      "scientific_name": "mix elongated",
+      "major_group": "混合类群",
+      "taxonomic_rank": "mixed",
+      "image_count": 3528,
+      "local_path": "数据集/2014/mix_elongated",
+      "sample_images": [
+        "public/dataset_samples/2014/mix_elongated/01.png",
+        "public/dataset_samples/2014/mix_elongated/02.png",
+        "public/dataset_samples/2014/mix_elongated/03.png"
+      ]
+    },
+    {
+      "label": "Odontella",
+      "species_id": "ifcb2014_odontella",
+      "scientific_name": "Odontella",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 3,
+      "local_path": "数据集/2014/Odontella",
+      "sample_images": [
+        "public/dataset_samples/2014/odontella/01.png",
+        "public/dataset_samples/2014/odontella/02.png",
+        "public/dataset_samples/2014/odontella/03.png"
+      ]
+    },
+    {
+      "label": "other_interaction",
+      "species_id": "ifcb2014_other_interaction",
+      "scientific_name": "other interaction",
+      "major_group": "2014 IFCB 类群",
+      "taxonomic_rank": "morphotype",
+      "image_count": 211,
+      "local_path": "数据集/2014/other_interaction",
+      "sample_images": [
+        "public/dataset_samples/2014/other_interaction/01.png",
+        "public/dataset_samples/2014/other_interaction/02.png",
+        "public/dataset_samples/2014/other_interaction/03.png"
+      ]
+    },
+    {
+      "label": "Paralia",
+      "species_id": "ifcb2014_paralia",
+      "scientific_name": "Paralia",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 13,
+      "local_path": "数据集/2014/Paralia",
+      "sample_images": [
+        "public/dataset_samples/2014/paralia/01.png",
+        "public/dataset_samples/2014/paralia/02.png",
+        "public/dataset_samples/2014/paralia/03.png"
+      ]
+    },
+    {
+      "label": "Parvicorbicula_socialis",
+      "species_id": "ifcb2014_parvicorbicula_socialis",
+      "scientific_name": "Parvicorbicula socialis",
+      "major_group": "纤毛虫",
+      "taxonomic_rank": "species",
+      "image_count": 58,
+      "local_path": "数据集/2014/Parvicorbicula_socialis",
+      "sample_images": [
+        "public/dataset_samples/2014/parvicorbicula_socialis/01.png",
+        "public/dataset_samples/2014/parvicorbicula_socialis/02.png",
+        "public/dataset_samples/2014/parvicorbicula_socialis/03.png"
+      ]
+    },
+    {
+      "label": "pennate",
+      "species_id": "ifcb2014_pennate",
+      "scientific_name": "pennate",
+      "major_group": "硅藻",
+      "taxonomic_rank": "morphotype",
+      "image_count": 330,
+      "local_path": "数据集/2014/pennate",
+      "sample_images": [
+        "public/dataset_samples/2014/pennate/01.png",
+        "public/dataset_samples/2014/pennate/02.png",
+        "public/dataset_samples/2014/pennate/03.png"
+      ]
+    },
+    {
+      "label": "pennate_morphotype1",
+      "species_id": "ifcb2014_pennate_morphotype1",
+      "scientific_name": "pennate morphotype1",
+      "major_group": "硅藻",
+      "taxonomic_rank": "morphotype",
+      "image_count": 18,
+      "local_path": "数据集/2014/pennate_morphotype1",
+      "sample_images": [
+        "public/dataset_samples/2014/pennate_morphotype1/01.png",
+        "public/dataset_samples/2014/pennate_morphotype1/02.png",
+        "public/dataset_samples/2014/pennate_morphotype1/03.png"
+      ]
+    },
+    {
+      "label": "pennates_on_diatoms",
+      "species_id": "ifcb2014_pennates_on_diatoms",
+      "scientific_name": "pennates on diatoms",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 24,
+      "local_path": "数据集/2014/pennates_on_diatoms",
+      "sample_images": [
+        "public/dataset_samples/2014/pennates_on_diatoms/01.png",
+        "public/dataset_samples/2014/pennates_on_diatoms/02.png",
+        "public/dataset_samples/2014/pennates_on_diatoms/03.png"
+      ]
+    },
+    {
+      "label": "Phaeocystis",
+      "species_id": "ifcb2014_phaeocystis",
+      "scientific_name": "Phaeocystis",
+      "major_group": "定鞭藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 65,
+      "local_path": "数据集/2014/Phaeocystis",
+      "sample_images": [
+        "public/dataset_samples/2014/phaeocystis/01.png",
+        "public/dataset_samples/2014/phaeocystis/02.png",
+        "public/dataset_samples/2014/phaeocystis/03.png"
+      ]
+    },
+    {
+      "label": "Pleuronema_sp",
+      "species_id": "ifcb2014_pleuronema_sp",
+      "scientific_name": "Pleuronema sp",
+      "major_group": "纤毛虫",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 11,
+      "local_path": "数据集/2014/Pleuronema_sp",
+      "sample_images": [
+        "public/dataset_samples/2014/pleuronema_sp/01.png",
+        "public/dataset_samples/2014/pleuronema_sp/02.png",
+        "public/dataset_samples/2014/pleuronema_sp/03.png"
+      ]
+    },
+    {
+      "label": "Pleurosigma",
+      "species_id": "ifcb2014_pleurosigma",
+      "scientific_name": "Pleurosigma",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 100,
+      "local_path": "数据集/2014/Pleurosigma",
+      "sample_images": [
+        "public/dataset_samples/2014/pleurosigma/01.png",
+        "public/dataset_samples/2014/pleurosigma/02.png",
+        "public/dataset_samples/2014/pleurosigma/03.png"
+      ]
+    },
+    {
+      "label": "pollen",
+      "species_id": "ifcb2014_pollen",
+      "scientific_name": "pollen",
+      "major_group": "花粉/陆源颗粒",
+      "taxonomic_rank": "non_plankton",
+      "image_count": 4,
+      "local_path": "数据集/2014/pollen",
+      "sample_images": [
+        "public/dataset_samples/2014/pollen/01.png",
+        "public/dataset_samples/2014/pollen/02.png",
+        "public/dataset_samples/2014/pollen/03.png"
+      ]
+    },
+    {
+      "label": "Prorocentrum",
+      "species_id": "ifcb2014_prorocentrum",
+      "scientific_name": "Prorocentrum",
+      "major_group": "甲藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 168,
+      "local_path": "数据集/2014/Prorocentrum",
+      "sample_images": [
+        "public/dataset_samples/2014/prorocentrum/01.png",
+        "public/dataset_samples/2014/prorocentrum/02.png",
+        "public/dataset_samples/2014/prorocentrum/03.png"
+      ]
+    },
+    {
+      "label": "Proterythropsis_sp",
+      "species_id": "ifcb2014_proterythropsis_sp",
+      "scientific_name": "Proterythropsis sp",
+      "major_group": "浮游动物",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 74,
+      "local_path": "数据集/2014/Proterythropsis_sp",
+      "sample_images": [
+        "public/dataset_samples/2014/proterythropsis_sp/01.png",
+        "public/dataset_samples/2014/proterythropsis_sp/02.png",
+        "public/dataset_samples/2014/proterythropsis_sp/03.png"
+      ]
+    },
+    {
+      "label": "Protoperidinium",
+      "species_id": "ifcb2014_protoperidinium",
+      "scientific_name": "Protoperidinium",
+      "major_group": "甲藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 3,
+      "local_path": "数据集/2014/Protoperidinium",
+      "sample_images": [
+        "public/dataset_samples/2014/protoperidinium/01.png",
+        "public/dataset_samples/2014/protoperidinium/02.png",
+        "public/dataset_samples/2014/protoperidinium/03.png"
+      ]
+    },
+    {
+      "label": "Pseudochattonella_farcimen",
+      "species_id": "ifcb2014_pseudochattonella_farcimen",
+      "scientific_name": "Pseudochattonella farcimen",
+      "major_group": "针胞藻/异鞭藻",
+      "taxonomic_rank": "species",
+      "image_count": 71,
+      "local_path": "数据集/2014/Pseudochattonella_farcimen",
+      "sample_images": [
+        "public/dataset_samples/2014/pseudochattonella_farcimen/01.png",
+        "public/dataset_samples/2014/pseudochattonella_farcimen/02.png",
+        "public/dataset_samples/2014/pseudochattonella_farcimen/03.png"
+      ]
+    },
+    {
+      "label": "Pseudonitzschia",
+      "species_id": "ifcb2014_pseudonitzschia",
+      "scientific_name": "Pseudonitzschia",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 578,
+      "local_path": "数据集/2014/Pseudonitzschia",
+      "sample_images": [
+        "public/dataset_samples/2014/pseudonitzschia/01.png",
+        "public/dataset_samples/2014/pseudonitzschia/02.png",
+        "public/dataset_samples/2014/pseudonitzschia/03.png"
+      ]
+    },
+    {
+      "label": "Pyramimonas_longicauda",
+      "species_id": "ifcb2014_pyramimonas_longicauda",
+      "scientific_name": "Pyramimonas longicauda",
+      "major_group": "绿藻/鞭毛藻",
+      "taxonomic_rank": "species",
+      "image_count": 21,
+      "local_path": "数据集/2014/Pyramimonas_longicauda",
+      "sample_images": [
+        "public/dataset_samples/2014/pyramimonas_longicauda/01.png",
+        "public/dataset_samples/2014/pyramimonas_longicauda/02.png",
+        "public/dataset_samples/2014/pyramimonas_longicauda/03.png"
+      ]
+    },
+    {
+      "label": "Rhizosolenia",
+      "species_id": "ifcb2014_rhizosolenia",
+      "scientific_name": "Rhizosolenia",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 2199,
+      "local_path": "数据集/2014/Rhizosolenia",
+      "sample_images": [
+        "public/dataset_samples/2014/rhizosolenia/01.png",
+        "public/dataset_samples/2014/rhizosolenia/02.png",
+        "public/dataset_samples/2014/rhizosolenia/03.png"
+      ]
+    },
+    {
+      "label": "Skeletonema",
+      "species_id": "ifcb2014_skeletonema",
+      "scientific_name": "Skeletonema",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 342,
+      "local_path": "数据集/2014/Skeletonema",
+      "sample_images": [
+        "public/dataset_samples/2014/skeletonema/01.png",
+        "public/dataset_samples/2014/skeletonema/02.png",
+        "public/dataset_samples/2014/skeletonema/03.png"
+      ]
+    },
+    {
+      "label": "spore",
+      "species_id": "ifcb2014_spore",
+      "scientific_name": "spore",
+      "major_group": "孢子",
+      "taxonomic_rank": "non_plankton",
+      "image_count": 22,
+      "local_path": "数据集/2014/spore",
+      "sample_images": [
+        "public/dataset_samples/2014/spore/01.png",
+        "public/dataset_samples/2014/spore/02.png",
+        "public/dataset_samples/2014/spore/03.png"
+      ]
+    },
+    {
+      "label": "Stephanopyxis",
+      "species_id": "ifcb2014_stephanopyxis",
+      "scientific_name": "Stephanopyxis",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 3,
+      "local_path": "数据集/2014/Stephanopyxis",
+      "sample_images": [
+        "public/dataset_samples/2014/stephanopyxis/01.png",
+        "public/dataset_samples/2014/stephanopyxis/02.png",
+        "public/dataset_samples/2014/stephanopyxis/03.png"
+      ]
+    },
+    {
+      "label": "Strobilidium_morphotype1",
+      "species_id": "ifcb2014_strobilidium_morphotype1",
+      "scientific_name": "Strobilidium morphotype1",
+      "major_group": "纤毛虫",
+      "taxonomic_rank": "morphotype",
+      "image_count": 8,
+      "local_path": "数据集/2014/Strobilidium_morphotype1",
+      "sample_images": [
+        "public/dataset_samples/2014/strobilidium_morphotype1/01.png",
+        "public/dataset_samples/2014/strobilidium_morphotype1/02.png",
+        "public/dataset_samples/2014/strobilidium_morphotype1/03.png"
+      ]
+    },
+    {
+      "label": "Strombidium_capitatum",
+      "species_id": "ifcb2014_strombidium_capitatum",
+      "scientific_name": "Strombidium capitatum",
+      "major_group": "纤毛虫",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 1,
+      "local_path": "数据集/2014/Strombidium_capitatum",
+      "sample_images": [
+        "public/dataset_samples/2014/strombidium_capitatum/01.png"
+      ]
+    },
+    {
+      "label": "Strombidium_conicum",
+      "species_id": "ifcb2014_strombidium_conicum",
+      "scientific_name": "Strombidium conicum",
+      "major_group": "纤毛虫",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 2,
+      "local_path": "数据集/2014/Strombidium_conicum",
+      "sample_images": [
+        "public/dataset_samples/2014/strombidium_conicum/01.png",
+        "public/dataset_samples/2014/strombidium_conicum/02.png"
+      ]
+    },
+    {
+      "label": "Strombidium_inclinatum",
+      "species_id": "ifcb2014_strombidium_inclinatum",
+      "scientific_name": "Strombidium inclinatum",
+      "major_group": "纤毛虫",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 6,
+      "local_path": "数据集/2014/Strombidium_inclinatum",
+      "sample_images": [
+        "public/dataset_samples/2014/strombidium_inclinatum/01.png",
+        "public/dataset_samples/2014/strombidium_inclinatum/02.png",
+        "public/dataset_samples/2014/strombidium_inclinatum/03.png"
+      ]
+    },
+    {
+      "label": "Strombidium_morphotype1",
+      "species_id": "ifcb2014_strombidium_morphotype1",
+      "scientific_name": "Strombidium morphotype1",
+      "major_group": "纤毛虫",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 47,
+      "local_path": "数据集/2014/Strombidium_morphotype1",
+      "sample_images": [
+        "public/dataset_samples/2014/strombidium_morphotype1/01.png",
+        "public/dataset_samples/2014/strombidium_morphotype1/02.png",
+        "public/dataset_samples/2014/strombidium_morphotype1/03.png"
+      ]
+    },
+    {
+      "label": "Strombidium_morphotype2",
+      "species_id": "ifcb2014_strombidium_morphotype2",
+      "scientific_name": "Strombidium morphotype2",
+      "major_group": "纤毛虫",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 12,
+      "local_path": "数据集/2014/Strombidium_morphotype2",
+      "sample_images": [
+        "public/dataset_samples/2014/strombidium_morphotype2/01.png",
+        "public/dataset_samples/2014/strombidium_morphotype2/02.png",
+        "public/dataset_samples/2014/strombidium_morphotype2/03.png"
+      ]
+    },
+    {
+      "label": "Strombidium_oculatum",
+      "species_id": "ifcb2014_strombidium_oculatum",
+      "scientific_name": "Strombidium oculatum",
+      "major_group": "纤毛虫",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 9,
+      "local_path": "数据集/2014/Strombidium_oculatum",
+      "sample_images": [
+        "public/dataset_samples/2014/strombidium_oculatum/01.png",
+        "public/dataset_samples/2014/strombidium_oculatum/02.png",
+        "public/dataset_samples/2014/strombidium_oculatum/03.png"
+      ]
+    },
+    {
+      "label": "Strombidium_wulffi",
+      "species_id": "ifcb2014_strombidium_wulffi",
+      "scientific_name": "Strombidium wulffi",
+      "major_group": "纤毛虫",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 0,
+      "local_path": "数据集/2014/Strombidium_wulffi",
+      "sample_images": []
+    },
+    {
+      "label": "Thalassionema",
+      "species_id": "ifcb2014_thalassionema",
+      "scientific_name": "Thalassionema",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 35,
+      "local_path": "数据集/2014/Thalassionema",
+      "sample_images": [
+        "public/dataset_samples/2014/thalassionema/01.png",
+        "public/dataset_samples/2014/thalassionema/02.png",
+        "public/dataset_samples/2014/thalassionema/03.png"
+      ]
+    },
+    {
+      "label": "Thalassiosira",
+      "species_id": "ifcb2014_thalassiosira",
+      "scientific_name": "Thalassiosira",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 664,
+      "local_path": "数据集/2014/Thalassiosira",
+      "sample_images": [
+        "public/dataset_samples/2014/thalassiosira/01.png",
+        "public/dataset_samples/2014/thalassiosira/02.png",
+        "public/dataset_samples/2014/thalassiosira/03.png"
+      ]
+    },
+    {
+      "label": "Thalassiosira_dirty",
+      "species_id": "ifcb2014_thalassiosira_dirty",
+      "scientific_name": "Thalassiosira dirty",
+      "major_group": "硅藻",
+      "taxonomic_rank": "genus_or_morphotype",
+      "image_count": 190,
+      "local_path": "数据集/2014/Thalassiosira_dirty",
+      "sample_images": [
+        "public/dataset_samples/2014/thalassiosira_dirty/01.png",
+        "public/dataset_samples/2014/thalassiosira_dirty/02.png",
+        "public/dataset_samples/2014/thalassiosira_dirty/03.png"
+      ]
+    },
+    {
+      "label": "Tiarina_fusus",
+      "species_id": "ifcb2014_tiarina_fusus",
+      "scientific_name": "Tiarina fusus",
+      "major_group": "纤毛虫",
+      "taxonomic_rank": "species",
+      "image_count": 0,
+      "local_path": "数据集/2014/Tiarina_fusus",
+      "sample_images": []
+    },
+    {
+      "label": "Tintinnid",
+      "species_id": "ifcb2014_tintinnid",
+      "scientific_name": "Tintinnid",
+      "major_group": "纤毛虫",
+      "taxonomic_rank": "order_or_morphotype",
+      "image_count": 68,
+      "local_path": "数据集/2014/Tintinnid",
+      "sample_images": [
+        "public/dataset_samples/2014/tintinnid/01.png",
+        "public/dataset_samples/2014/tintinnid/02.png",
+        "public/dataset_samples/2014/tintinnid/03.png"
+      ]
+    },
+    {
+      "label": "Tontonia_appendiculariformis",
+      "species_id": "ifcb2014_tontonia_appendiculariformis",
+      "scientific_name": "Tontonia appendiculariformis",
+      "major_group": "纤毛虫",
+      "taxonomic_rank": "species",
+      "image_count": 0,
+      "local_path": "数据集/2014/Tontonia_appendiculariformis",
+      "sample_images": []
+    },
+    {
+      "label": "Tontonia_gracillima",
+      "species_id": "ifcb2014_tontonia_gracillima",
+      "scientific_name": "Tontonia gracillima",
+      "major_group": "纤毛虫",
+      "taxonomic_rank": "species",
+      "image_count": 11,
+      "local_path": "数据集/2014/Tontonia_gracillima",
+      "sample_images": [
+        "public/dataset_samples/2014/tontonia_gracillima/01.png",
+        "public/dataset_samples/2014/tontonia_gracillima/02.png",
+        "public/dataset_samples/2014/tontonia_gracillima/03.png"
+      ]
+    },
+    {
+      "label": "zooplankton",
+      "species_id": "ifcb2014_zooplankton",
+      "scientific_name": "Zooplankton",
+      "major_group": "浮游动物",
+      "taxonomic_rank": "morphotype",
+      "image_count": 5,
+      "local_path": "数据集/2014/zooplankton",
+      "sample_images": [
+        "public/dataset_samples/2014/zooplankton/01.png",
+        "public/dataset_samples/2014/zooplankton/02.png",
+        "public/dataset_samples/2014/zooplankton/03.png"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import { DEFAULT_TAXA, classifyPlankton, completenessScore, latinNameForLabel, qualityFlags } from "./classifier.js";
 import {
   candidateSpeciesForPrediction,
+  loadDatasetLibrary,
   loadSpeciesLibrary,
   manualLabelLatinName,
   speciesDisplayName
@@ -12,6 +13,7 @@ const state = {
   selectedObjectId: null,
   taxa: [...DEFAULT_TAXA],
   species: [],
+  dataset2014: null,
   speciesSearch: "",
   settings: {
     sensitivity: 58,
@@ -47,6 +49,7 @@ const els = {
   objectGrid: document.querySelector("#objectGrid"),
   resultTable: document.querySelector("#resultTable"),
   libraryStats: document.querySelector("#libraryStats"),
+  datasetPanel: document.querySelector("#datasetPanel"),
   speciesSearch: document.querySelector("#speciesSearch"),
   speciesList: document.querySelector("#speciesList"),
   mainCanvas: document.querySelector("#mainCanvas"),
@@ -62,6 +65,10 @@ render();
 loadSpeciesLibrary().then((species) => {
   state.species = species;
   renderTaxa();
+  render();
+});
+loadDatasetLibrary().then((dataset) => {
+  state.dataset2014 = dataset;
   render();
 });
 
@@ -745,7 +752,52 @@ function renderLibrary() {
   if (!counts.size) {
     els.libraryStats.innerHTML = '<div class="muted-box">还没有人工确认的标签。</div>';
   }
+  renderDatasetPanel();
   renderSpeciesList();
+}
+
+function renderDatasetPanel() {
+  if (!state.dataset2014) {
+    els.datasetPanel.innerHTML = "";
+    return;
+  }
+
+  const query = state.speciesSearch.toLowerCase();
+  const classes = state.dataset2014.classes || [];
+  const visibleClasses = classes.filter((item) => {
+    if (!query) return true;
+    return [
+      item.label,
+      item.scientific_name,
+      item.major_group,
+      item.taxonomic_rank,
+      item.local_path
+    ].some((value) => String(value || "").toLowerCase().includes(query));
+  });
+  const totalSamples = classes.reduce((sum, item) => sum + (item.sample_images?.length || 0), 0);
+  const groupCounts = new Map();
+  for (const item of classes) {
+    groupCounts.set(item.major_group, (groupCounts.get(item.major_group) || 0) + 1);
+  }
+  const topGroups = [...groupCounts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh-Hans-CN"))
+    .slice(0, 8);
+
+  els.datasetPanel.innerHTML = `
+    <div class="dataset-summary">
+      <div>
+        <strong>IFCB 2014 数据集</strong>
+        <span>${state.dataset2014.class_count} 类 · ${formatInteger(state.dataset2014.image_count)} 张本地图片 · ${totalSamples} 张在线样本</span>
+      </div>
+      <p>完整图片保留在本机路径：${escapeHtml(state.dataset2014.local_root || "")}</p>
+      <div class="dataset-groups">
+        ${topGroups.map(([group, count]) => `<span>${escapeHtml(group)} ${count}</span>`).join("")}
+      </div>
+    </div>
+    <div class="dataset-samples">
+      ${visibleClasses.slice(0, 18).map(renderDatasetClassCard).join("")}
+    </div>
+  `;
 }
 
 function renderSpeciesList() {
@@ -758,7 +810,8 @@ function renderSpeciesList() {
       item.chinese_name,
       item.major_group,
       item.diagnostic_features,
-      item.similar_taxa
+      item.similar_taxa,
+      item.notes
     ].some((value) => value?.toLowerCase().includes(query));
   });
 
@@ -769,6 +822,7 @@ function renderSpeciesList() {
   }
 
   for (const item of species.slice(0, 24)) {
+    const datasetClass = datasetClassForSpecies(item.species_id);
     const card = document.createElement("article");
     card.className = "species-card";
     card.innerHTML = `
@@ -777,9 +831,35 @@ function renderSpeciesList() {
         <span>${escapeHtml(item.major_group || "未分组")} · ${escapeHtml(item.taxonomic_rank || "")}</span>
       </div>
       <p>${escapeHtml(item.diagnostic_features || "")}</p>
+      ${datasetClass ? renderSampleStrip(datasetClass.sample_images) : ""}
     `;
     els.speciesList.append(card);
   }
+}
+
+function datasetClassForSpecies(speciesId) {
+  return state.dataset2014?.classes?.find((item) => item.species_id === speciesId) || null;
+}
+
+function renderDatasetClassCard(item) {
+  return `
+    <article class="dataset-card">
+      <div>
+        <strong>${escapeHtml(item.label)}</strong>
+        <span>${escapeHtml(item.major_group || "未分组")} · ${formatInteger(item.image_count)} 张</span>
+      </div>
+      ${renderSampleStrip(item.sample_images)}
+    </article>
+  `;
+}
+
+function renderSampleStrip(paths = []) {
+  if (!paths.length) return '<div class="sample-strip empty">无在线样本</div>';
+  return `
+    <div class="sample-strip">
+      ${paths.map((path) => `<img src="${encodeURI(path)}" alt="" loading="lazy" />`).join("")}
+    </div>
+  `;
 }
 
 function setView(view) {
@@ -905,6 +985,10 @@ function csvCell(value) {
   const text = String(value ?? "");
   if (/[",\n]/.test(text)) return `"${text.replaceAll('"', '""')}"`;
   return text;
+}
+
+function formatInteger(value) {
+  return new Intl.NumberFormat("zh-CN").format(Number(value || 0));
 }
 
 function escapeHtml(value) {

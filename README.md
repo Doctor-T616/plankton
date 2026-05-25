@@ -5,9 +5,11 @@
 ## 目录结构
 
 - `data/species.csv`: 物种/类群条目和关键鉴定特征。
+- `data/dataset_2014.json`: 2014 IFCB 数据集类别、数量、本地路径和在线样本索引。
 - `data/observations.csv`: 每张照片或每个观测对象的记录。
 - `index.html`: 本地网页应用入口。
 - `src/`: 浏览器端分割、特征提取、规则识别和界面代码。
+- `public/dataset_samples/2014/`: 面向在线端展示的 2014 数据集代表样本图。
 - `images/raw/`: 原始显微照片，按日期或样品号建子目录。
 - `images/curated/`: 已筛选、裁剪、标注后的图片。
 - `build/plankton_library.sqlite`: 由脚本生成的本地数据库。
@@ -30,8 +32,11 @@
 2. 初始化数据库：
 
    ```bash
+   python3 scripts/import_ifcb_2014.py
    python3 scripts/init_db.py
    ```
+
+   `scripts/import_ifcb_2014.py` 会扫描本地 `数据集/2014`，把 2014 IFCB 类别合并进 `data/species.csv`，生成 `data/dataset_2014.json`，并为在线页面抽取每类最多 3 张代表样本图。
 
 3. 新增一张观测图片：
 
@@ -64,6 +69,10 @@
 - `manual_species_id`: 选择本地库条目时的内部 ID。
 
 当前规则识别器是基线模型，适合批量初筛和生成训练集；物种级或属级结果仍建议人工复核。
+
+## 2014 数据集
+
+本地 `数据集/2014` 包含 103 个类别、约 33 万张图，体量约 1.6G。项目不会把全量图片提交到 GitHub；在线端发布的是类别数据库、统计信息和每类少量代表图。完整图片仍保留在本地路径，并写入 `data/dataset_2014.json` 供本地端追溯。
 
 ## 在线部署
 
