@@ -225,6 +225,21 @@ button:hover {
   font-weight: 700;
 }
 
+.wide-button {
+  width: 100%;
+  min-height: 38px;
+  margin-top: 12px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.model-status {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
 .workspace {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);

@@ -41,9 +41,21 @@
             背景平滑
             <input id="blurRadius" type="range" min="0" max="6" value="2" />
           </label>
+          <label>
+            去重强度
+            <input id="duplicateSuppression" type="range" min="0" max="100" value="72" />
+          </label>
           <label class="check-row">
             <input id="includeBorder" type="checkbox" checked />
             <span>保留边缘不完整个体</span>
+          </label>
+          <label>
+            种级策略
+            <select id="speciesMode">
+              <option value="candidate" selected>严格候选</option>
+              <option value="conservative">只显示高可信</option>
+              <option value="auto">高分自动提升</option>
+            </select>
           </label>
         </section>
 
@@ -53,6 +65,16 @@
             <button id="addTaxonBtn" class="icon-button" type="button" title="添加标签">+</button>
           </div>
           <div id="taxonList" class="taxon-list"></div>
+        </section>
+
+        <section class="control-group" aria-labelledby="model-title">
+          <h2 id="model-title">模型接口</h2>
+          <label>
+            本地推理 API
+            <input id="modelEndpoint" type="url" value="http://127.0.0.1:8000/predict" />
+          </label>
+          <button id="runModelBtn" class="wide-button" type="button">识别当前图片</button>
+          <p id="modelStatus" class="model-status">未连接模型 API</p>
         </section>
 
         <section class="control-group" aria-labelledby="export-title">
@@ -113,6 +135,8 @@
                 <th>种级分数</th>
                 <th>最近 IFCB 类别</th>
                 <th>最近层级</th>
+                <th>模型候选</th>
+                <th>模型分数</th>
                 <th>人工标签</th>
                 <th>人工种名</th>
                 <th>置信度</th>

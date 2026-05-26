@@ -24,7 +24,10 @@ const state = {
     sensitivity: 58,
     minArea: 35,
     blurRadius: 2,
-    includeBorder: true
+    duplicateSuppression: 72,
+    includeBorder: true,
+    speciesMode: "candidate",
+    modelEndpoint: "http://127.0.0.1:8000/predict"
   }
 };
 
@@ -33,9 +36,14 @@ const els = {
   sensitivity: document.querySelector("#sensitivity"),
   minArea: document.querySelector("#minArea"),
   blurRadius: document.querySelector("#blurRadius"),
+  duplicateSuppression: document.querySelector("#duplicateSuppression"),
   includeBorder: document.querySelector("#includeBorder"),
+  speciesMode: document.querySelector("#speciesMode"),
   autoTuneBtn: document.querySelector("#autoTuneBtn"),
   addTaxonBtn: document.querySelector("#addTaxonBtn"),
+  modelEndpoint: document.querySelector("#modelEndpoint"),
+  runModelBtn: document.querySelector("#runModelBtn"),
+  modelStatus: document.querySelector("#modelStatus"),
   taxonList: document.querySelector("#taxonList"),
   exportCsvBtn: document.querySelector("#exportCsvBtn"),
   exportJsonBtn: document.querySelector("#exportJsonBtn"),
@@ -90,15 +98,23 @@ function bindEvents() {
     await loadFiles(files);
   });
 
-  for (const input of [els.sensitivity, els.minArea, els.blurRadius, els.includeBorder]) {
+  for (const input of [els.sensitivity, els.minArea, els.blurRadius, els.duplicateSuppression, els.includeBorder, els.speciesMode]) {
     input.addEventListener("input", () => {
       state.settings.sensitivity = Number(els.sensitivity.value);
       state.settings.minArea = Number(els.minArea.value);
       state.settings.blurRadius = Number(els.blurRadius.value);
+      state.settings.duplicateSuppression = Number(els.duplicateSuppression.value);
       state.settings.includeBorder = els.includeBorder.checked;
+      state.settings.speciesMode = els.speciesMode.value;
       reprocessAll();
     });
   }
+
+  els.modelEndpoint.addEventListener("input", () => {
+    state.settings.modelEndpoint = els.modelEndpoint.value.trim();
+  });
+
+  els.runModelBtn.addEventListener("click", () => runModelOnCurrentImage());
 
   els.autoTuneBtn.addEventListener("click", () => {
     const image = currentImage();
@@ -207,6 +223,36 @@ function reclassifySimilarity() {
   }
 }
 
+async function runModelOnCurrentImage() {
+  const image = currentImage();
+  const endpoint = state.settings.modelEndpoint;
+  if (!image || !endpoint) return;
+  els.modelStatus.textContent = `正在识别 ${image.objects.length} 个目标...`;
+  els.runModelBtn.disabled = true;
+  let ok = 0;
+  let failed = 0;
+  for (const object of image.objects) {
+    try {
+      const blob = await objectCropBlob(image, object);
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "X-Object-Id": String(object.index) },
+        body: blob
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      object.modelPrediction = normalizeModelPrediction(await response.json());
+      ok += 1;
+    } catch (error) {
+      object.modelPrediction = { error: error.message || String(error), predictions: [] };
+      failed += 1;
+    }
+  }
+  els.runModelBtn.disabled = false;
+  els.modelStatus.textContent = `模型返回 ${ok} 个，失败 ${failed} 个`;
+  renderObjectGrid();
+  renderTable();
+}
+
 function detectObjects(image) {
   const { width, height, imageData } = image;
   const gray = toGrayscale(imageData.data, width, height);
@@ -247,7 +293,7 @@ function detectObjects(image) {
     });
   }
 
-  return removeDuplicateObjects(objects)
+  return removeDuplicateObjects(objects, state.settings.duplicateSuppression)
     .sort((a, b) => a.bbox.y - b.bbox.y || a.bbox.x - b.bbox.x)
     .map((object, index) => ({
       ...object,
@@ -683,6 +729,7 @@ function renderObjectGrid() {
     const cropCanvas = card.querySelector(".crop-canvas");
     const cropButton = card.querySelector(".crop-button");
     const speciesCandidate = object.similarity?.speciesCandidate;
+    const modelTop = object.modelPrediction?.predictions?.[0];
 
     title.textContent = `#${object.index} ${object.prediction.label} ${Math.round(object.prediction.confidence * 100)}%`;
     flags.textContent = object.flags.length ? object.flags.join(" · ") : "完整";
@@ -690,6 +737,11 @@ function renderObjectGrid() {
       flags.textContent = `${flags.textContent} · 种级候选 ${speciesCandidate.scientificName} ${Math.round(speciesCandidate.score * 100)}%`;
     } else if (object.similarity?.nearest) {
       flags.textContent = `${flags.textContent} · 最近${object.similarity.nearest.rankLabel} ${Math.round(object.similarity.nearest.score * 100)}%`;
+    }
+    if (modelTop) {
+      flags.textContent = `${flags.textContent} · 模型 ${modelTop.scientificName || modelTop.label} ${Math.round(modelTop.score * 100)}%`;
+    } else if (object.modelPrediction?.error) {
+      flags.textContent = `${flags.textContent} · 模型失败`;
     }
     meter.style.width = `${Math.round(object.completeness * 100)}%`;
     meter.style.background = object.completeness < 0.62 ? "#eab308" : "#0f766e";
@@ -791,6 +843,43 @@ function drawCrop(canvas, image, object) {
   ctx.drawImage(image.bitmap, sx, sy, sw, sh, dx, dy, dw, dh);
 }
 
+function objectCropBlob(image, object) {
+  return new Promise((resolve, reject) => {
+    const canvas = document.createElement("canvas");
+    const pad = 8;
+    const sx = Math.max(0, object.bbox.x - pad);
+    const sy = Math.max(0, object.bbox.y - pad);
+    const sw = Math.min(image.width - sx, object.bbox.width + pad * 2);
+    const sh = Math.min(image.height - sy, object.bbox.height + pad * 2);
+    canvas.width = sw;
+    canvas.height = sh;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, sw, sh);
+    ctx.drawImage(image.bitmap, sx, sy, sw, sh, 0, 0, sw, sh);
+    canvas.toBlob((blob) => {
+      if (blob) resolve(blob);
+      else reject(new Error("无法生成目标裁剪图"));
+    }, "image/png");
+  });
+}
+
+function normalizeModelPrediction(payload) {
+  const raw = Array.isArray(payload) ? payload : payload.predictions || payload.topk || payload.results || [];
+  const predictions = raw
+    .map((item) => ({
+      label: item.label || item.class || item.name || item.taxon || "",
+      scientificName: item.scientificName || item.scientific_name || item.latin || "",
+      score: Number(item.score ?? item.probability ?? item.confidence ?? 0)
+    }))
+    .filter((item) => item.label || item.scientificName)
+    .sort((a, b) => b.score - a.score);
+  return {
+    model: payload.model || payload.model_name || "",
+    predictions
+  };
+}
+
 function renderTable() {
   els.resultTable.innerHTML = "";
   for (const image of state.images) {
@@ -799,6 +888,7 @@ function renderTable() {
       const status = object.flags.length ? object.flags.join("、") : "通过";
       const speciesCandidate = object.similarity?.speciesCandidate;
       const nearest = object.similarity?.nearest;
+      const modelTop = object.modelPrediction?.predictions?.[0];
       row.innerHTML = `
         <td>${escapeHtml(image.name)}</td>
         <td>#${object.index}</td>
@@ -809,6 +899,8 @@ function renderTable() {
         <td>${speciesCandidate ? `${Math.round(speciesCandidate.score * 100)}%` : ""}</td>
         <td>${escapeHtml(nearest?.label || "")}</td>
         <td>${escapeHtml(nearest?.rankLabel || "")}</td>
+        <td>${escapeHtml(modelTop?.scientificName || modelTop?.label || object.modelPrediction?.error || "")}</td>
+        <td>${modelTop ? `${Math.round(modelTop.score * 100)}%` : ""}</td>
         <td>${escapeHtml(displayManualLabel(object.manualLabel) || "待复核")}</td>
         <td>${escapeHtml(latinNameFromManualLabel(object.manualLabel))}</td>
         <td>${Math.round(object.prediction.confidence * 100)}%</td>
@@ -988,6 +1080,10 @@ function toCsv() {
     "ifcb_nearest_latin_name",
     "ifcb_nearest_rank",
     "ifcb_nearest_score",
+    "model_label",
+    "model_latin_name",
+    "model_score",
+    "model_name",
     "manual_label",
     "manual_species_latin_name",
     "manual_value",
@@ -1011,6 +1107,7 @@ function toCsv() {
     for (const object of image.objects) {
       const speciesCandidate = object.similarity?.speciesCandidate;
       const nearest = object.similarity?.nearest;
+      const modelTop = object.modelPrediction?.predictions?.[0];
       rows.push([
         image.name,
         object.index,
@@ -1024,6 +1121,10 @@ function toCsv() {
         nearest?.scientificName || "",
         nearest?.taxonomicRank || "",
         nearest?.score?.toFixed(4) || "",
+        modelTop?.label || "",
+        modelTop?.scientificName || "",
+        modelTop?.score?.toFixed(4) || "",
+        object.modelPrediction?.model || "",
         displayManualLabel(object.manualLabel),
         latinNameFromManualLabel(object.manualLabel),
         object.manualLabel,
@@ -1053,6 +1154,7 @@ function serializeObject(object) {
     bbox: object.bbox,
     prediction: object.prediction,
     similarity: object.similarity,
+    modelPrediction: object.modelPrediction || null,
     manualLabel: object.manualLabel,
     manualLabelDisplay: displayManualLabel(object.manualLabel),
     manualSpeciesLatinName: latinNameFromManualLabel(object.manualLabel),
@@ -1084,18 +1186,19 @@ function latinNameFromManualLabel(value) {
 function matchIfcbSample(features, prediction) {
   if (!state.sampleFeatures.length || prediction.label === "碎片/残体") return null;
   const candidateGroups = groupsForSimilarity(prediction);
+  if (!candidateGroups.length) return null;
   const candidates = state.sampleFeatures.filter((sample) => {
-    if (!candidateGroups.length) return true;
     return candidateGroups.some((group) => sample.major_group?.includes(group));
   });
-  const pool = candidates.length ? candidates : state.sampleFeatures;
+  if (!candidates.length) return null;
+  const pool = candidates;
   const nearest = bestFeatureMatch(features, pool, 0.5);
   const speciesPool = pool.filter(isSpeciesRank);
-  const fallbackSpeciesPool = state.sampleFeatures.filter(isSpeciesRank);
+  const minSpeciesScore = state.settings.speciesMode === "conservative" ? 0.9 : SPECIES_CANDIDATE_MIN_SCORE;
   const speciesCandidate = bestFeatureMatch(
     features,
-    speciesPool.length ? speciesPool : fallbackSpeciesPool,
-    SPECIES_CANDIDATE_MIN_SCORE
+    speciesPool,
+    minSpeciesScore
   );
   if (!nearest && !speciesCandidate) return null;
   return {
@@ -1139,7 +1242,7 @@ function applySimilarityPrediction(prediction, similarity) {
   prediction.ifcbSpeciesScore = speciesCandidate?.score || 0;
   prediction.scientificName = "";
   prediction.taxonomicRank ||= "coarse";
-  if (speciesCandidate && speciesCandidate.score >= SPECIES_AUTO_PROMOTE_SCORE) {
+  if (state.settings.speciesMode === "auto" && speciesCandidate && speciesCandidate.score >= SPECIES_AUTO_PROMOTE_SCORE) {
     prediction.label = speciesCandidate.label;
     prediction.group = speciesCandidate.majorGroup || prediction.group;
     prediction.scientificName = speciesCandidate.scientificName;

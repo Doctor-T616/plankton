@@ -141,8 +141,12 @@ const duplicateObjects = removeDuplicateObjects([
   { bbox: { x: 10, y: 10, width: 120, height: 42 }, features: { area: 4200 } },
   { bbox: { x: 30, y: 18, width: 35, height: 16 }, features: { area: 520 } },
   { bbox: { x: 180, y: 10, width: 40, height: 40 }, features: { area: 900 } }
-]);
+], 72);
 assert.equal(duplicateObjects.length, 2);
+assert.equal(removeDuplicateObjects([
+  { bbox: { x: 10, y: 10, width: 60, height: 40 }, features: { area: 1900 } },
+  { bbox: { x: 76, y: 10, width: 58, height: 40 }, features: { area: 1800 } }
+], 100).length, 2);
 
 const darkThumb = new Array(64).fill(0.12);
 const lightThumb = new Array(64).fill(0.9);

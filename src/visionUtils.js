@@ -1,23 +1,28 @@
-export function removeDuplicateObjects(objects) {
+export function removeDuplicateObjects(objects, suppression = 72) {
   const sorted = [...objects].sort((a, b) => b.features.area - a.features.area);
   const kept = [];
+  const strength = clamp(Number(suppression || 0) / 100, 0, 1);
   for (const object of sorted) {
-    const duplicate = kept.some((other) => shouldSuppressObject(object, other));
+    const duplicate = kept.some((other) => shouldSuppressObject(object, other, strength));
     if (!duplicate) kept.push(object);
   }
   return kept;
 }
 
-export function shouldSuppressObject(candidate, kept) {
+export function shouldSuppressObject(candidate, kept, strength = 0.72) {
   const overlap = bboxIntersection(candidate.bbox, kept.bbox);
   if (!overlap) return false;
   const candidateArea = candidate.bbox.width * candidate.bbox.height;
   const keptArea = kept.bbox.width * kept.bbox.height;
   const contained = overlap / Math.max(1, candidateArea);
   const sizeRatio = candidateArea / Math.max(1, keptArea);
-  if (contained > 0.88 && sizeRatio < 0.72) return true;
-  if (contained > 0.72 && sizeRatio < 0.45) return true;
-  return candidate.features.area < kept.features.area * 0.22 && contained > 0.55;
+  const containedStrict = 0.96 - strength * 0.12;
+  const containedLoose = 0.84 - strength * 0.16;
+  const sizeStrict = 0.58 + strength * 0.2;
+  const sizeLoose = 0.32 + strength * 0.18;
+  if (contained > containedStrict && sizeRatio < sizeStrict) return true;
+  if (contained > containedLoose && sizeRatio < sizeLoose) return true;
+  return candidate.features.area < kept.features.area * (0.12 + strength * 0.18) && contained > 0.64 - strength * 0.16;
 }
 
 export function bboxIntersection(a, b) {
