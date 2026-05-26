@@ -9,7 +9,7 @@
 - `data/observations.csv`: 每张照片或每个观测对象的记录。
 - `index.html`: 本地网页应用入口。
 - `src/`: 浏览器端分割、特征提取、规则识别和界面代码。
-- `public/dataset_samples/2014/`: 面向在线端展示的 2014 数据集代表样本图。
+- `public/dataset_samples/`: 面向在线端展示的 2006-2014 数据集代表样本图。
 - `images/raw/`: 原始显微照片，按日期或样品号建子目录。
 - `images/curated/`: 已筛选、裁剪、标注后的图片。
 - `build/plankton_library.sqlite`: 由脚本生成的本地数据库。
@@ -32,7 +32,7 @@
 2. 初始化数据库：
 
    ```bash
-   python3 scripts/import_ifcb_2014.py
+   python3 scripts/import_ifcb_datasets.py
    python3 scripts/init_db.py
    ```
 
@@ -62,13 +62,19 @@
 
 网页导出的 CSV/JSON 会同时包含规则候选和人工复核结果：
 
-- `prediction`: 规则候选中文类群。
-- `prediction_latin_name`: 规则候选对应的拉丁分类名。
+- `coarse_prediction`: 规则初筛中文类群。
+- `coarse_latin_name`: 规则初筛对应的高阶拉丁分类名，不作为种名使用。
+- `prediction_rank`: 当前自动候选层级；只有 `species` 表示已自动提升到种级。
+- `ifcb_species_candidate_label`: IFCB 相似检索得到的最佳种级候选。
+- `ifcb_species_candidate_latin_name`: IFCB 种级候选的二名法拉丁种名。
+- `ifcb_species_candidate_score`: 种级候选相似度分数。
+- `ifcb_nearest_label`: 最近的 IFCB 类别，可能是属级、形态型、混合类或非生物类。
+- `ifcb_nearest_rank`: 最近 IFCB 类别的分类层级。
 - `manual_label`: 人工复核后的中文标签。
-- `manual_latin_name`: 人工复核标签对应的拉丁名；选择本地库条目时来自 `scientific_name`。
+- `manual_species_latin_name`: 人工复核标签对应的二名法拉丁种名；非种级标签留空。
 - `manual_species_id`: 选择本地库条目时的内部 ID。
 
-当前规则识别器是基线模型，适合批量初筛和生成训练集；物种级或属级结果仍建议人工复核。
+当前规则识别器是基线模型，适合批量初筛和生成训练集；种级候选来自 IFCB 代表样本相似度检索，低分或非种级结果仍建议人工复核。
 
 ## IFCB 2006-2014 数据集
 

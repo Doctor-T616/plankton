@@ -15,7 +15,8 @@
       "taxonomic_rank": "genus_or_morphotype",
       "image_count": 0,
       "local_path": "数据集/2009/Akashiwo",
-      "sample_images": []
+      "sample_images": [],
+      "sample_features": []
     },
     {
       "label": "amoeba",
@@ -27,6 +28,22 @@
       "local_path": "数据集/2009/amoeba",
       "sample_images": [
         "public/dataset_samples/2009/amoeba/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/amoeba/01.png",
+          "features": {
+            "width": 130,
+            "height": 70,
+            "aspect_ratio": 1.8571428571428572,
+            "mean_intensity": 182.26470588235293,
+            "contrast": 9.441176470588236,
+            "dark_fraction": 0.12729779411764705,
+            "very_dark_fraction": 0.0,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.8823529411764706
+          }
+        }
       ]
     },
     {
@@ -39,6 +56,22 @@
       "local_path": "数据集/2009/Amphidinium_sp",
       "sample_images": [
         "public/dataset_samples/2009/amphidinium_sp/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/amphidinium_sp/01.png",
+          "features": {
+            "width": 172,
+            "height": 70,
+            "aspect_ratio": 2.4571428571428573,
+            "mean_intensity": 163.79627403846155,
+            "contrast": 25.57147243440167,
+            "dark_fraction": 0.9645432692307693,
+            "very_dark_fraction": 0.042067307692307696,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 2.4615384615384617
+          }
+        }
       ]
     },
     {
@@ -51,6 +84,22 @@
       "local_path": "数据集/2009/Asterionellopsis",
       "sample_images": [
         "public/dataset_samples/2009/asterionellopsis/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/asterionellopsis/01.png",
+          "features": {
+            "width": 697,
+            "height": 470,
+            "aspect_ratio": 1.4829787234042553,
+            "mean_intensity": 152.48037790697674,
+            "contrast": 43.711415462298305,
+            "dark_fraction": 0.9538517441860465,
+            "very_dark_fraction": 0.12281976744186046,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.4883720930232558
+          }
+        }
       ]
     },
     {
@@ -61,7 +110,8 @@
       "taxonomic_rank": "genus_or_morphotype",
       "image_count": 0,
       "local_path": "数据集/2009/Bacillaria",
-      "sample_images": []
+      "sample_images": [],
+      "sample_features": []
     },
     {
       "label": "bad",
@@ -73,6 +123,22 @@
       "local_path": "数据集/2009/bad",
       "sample_images": [
         "public/dataset_samples/2009/bad/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/bad/01.png",
+          "features": {
+            "width": 247,
+            "height": 103,
+            "aspect_ratio": 2.3980582524271843,
+            "mean_intensity": 249.7008101851852,
+            "contrast": 8.171849222420244,
+            "dark_fraction": 0.0,
+            "very_dark_fraction": 0.0,
+            "bbox_extent": 0.3611111111111111,
+            "bbox_aspect_ratio": 2.4375
+          }
+        }
       ]
     },
     {
@@ -85,6 +151,22 @@
       "local_path": "数据集/2009/bead",
       "sample_images": [
         "public/dataset_samples/2009/bead/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/bead/01.png",
+          "features": {
+            "width": 121,
+            "height": 62,
+            "aspect_ratio": 1.9516129032258065,
+            "mean_intensity": 168.5620265151515,
+            "contrast": 29.728457588482556,
+            "dark_fraction": 0.8390151515151515,
+            "very_dark_fraction": 0.06013257575757576,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.9393939393939394
+          }
+        }
       ]
     },
     {
@@ -97,6 +179,22 @@
       "local_path": "数据集/2009/Bidulphia",
       "sample_images": [
         "public/dataset_samples/2009/bidulphia/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/bidulphia/01.png",
+          "features": {
+            "width": 322,
+            "height": 112,
+            "aspect_ratio": 2.875,
+            "mean_intensity": 173.8693181818182,
+            "contrast": 30.477916214988372,
+            "dark_fraction": 0.2265625,
+            "very_dark_fraction": 0.052556818181818184,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 2.909090909090909
+          }
+        }
       ]
     },
     {
@@ -107,7 +205,8 @@
       "taxonomic_rank": "non_taxon",
       "image_count": 0,
       "local_path": "数据集/2009/bubble",
-      "sample_images": []
+      "sample_images": [],
+      "sample_features": []
     },
     {
       "label": "Cerataulina",
@@ -119,6 +218,22 @@
       "local_path": "数据集/2009/Cerataulina",
       "sample_images": [
         "public/dataset_samples/2009/cerataulina/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/cerataulina/01.png",
+          "features": {
+            "width": 363,
+            "height": 87,
+            "aspect_ratio": 4.172413793103448,
+            "mean_intensity": 176.03645833333334,
+            "contrast": 10.090926408904712,
+            "dark_fraction": 0.42916666666666664,
+            "very_dark_fraction": 0.0,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 4.266666666666667
+          }
+        }
       ]
     },
     {
@@ -131,6 +246,22 @@
       "local_path": "数据集/2009/Cerataulina_flagellate",
       "sample_images": [
         "public/dataset_samples/2009/cerataulina_flagellate/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/cerataulina_flagellate/01.png",
+          "features": {
+            "width": 163,
+            "height": 103,
+            "aspect_ratio": 1.5825242718446602,
+            "mean_intensity": 180.469921875,
+            "contrast": 17.913067899061748,
+            "dark_fraction": 0.1390625,
+            "very_dark_fraction": 0.01171875,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.6
+          }
+        }
       ]
     },
     {
@@ -143,6 +274,22 @@
       "local_path": "数据集/2009/Ceratium",
       "sample_images": [
         "public/dataset_samples/2009/ceratium/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/ceratium/01.png",
+          "features": {
+            "width": 455,
+            "height": 137,
+            "aspect_ratio": 3.321167883211679,
+            "mean_intensity": 161.14638157894737,
+            "contrast": 34.61755268663995,
+            "dark_fraction": 0.537828947368421,
+            "very_dark_fraction": 0.11677631578947369,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 3.3684210526315788
+          }
+        }
       ]
     },
     {
@@ -155,6 +302,22 @@
       "local_path": "数据集/2009/Chaetoceros",
       "sample_images": [
         "public/dataset_samples/2009/chaetoceros/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/chaetoceros/01.png",
+          "features": {
+            "width": 271,
+            "height": 78,
+            "aspect_ratio": 3.4743589743589745,
+            "mean_intensity": 153.21354166666666,
+            "contrast": 42.703144692437625,
+            "dark_fraction": 0.5755208333333334,
+            "very_dark_fraction": 0.17881944444444445,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 3.5555555555555554
+          }
+        }
       ]
     },
     {
@@ -162,11 +325,27 @@
       "species_id": "ifcb_chaetoceros_didymus",
       "scientific_name": "Chaetoceros didymus",
       "major_group": "硅藻",
-      "taxonomic_rank": "genus_or_morphotype",
+      "taxonomic_rank": "species",
       "image_count": 52,
       "local_path": "数据集/2009/Chaetoceros_didymus",
       "sample_images": [
         "public/dataset_samples/2009/chaetoceros_didymus/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/chaetoceros_didymus/01.png",
+          "features": {
+            "width": 138,
+            "height": 87,
+            "aspect_ratio": 1.5862068965517242,
+            "mean_intensity": 169.148828125,
+            "contrast": 22.21834384724048,
+            "dark_fraction": 0.866015625,
+            "very_dark_fraction": 0.0375,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.6
+          }
+        }
       ]
     },
     {
@@ -177,7 +356,8 @@
       "taxonomic_rank": "genus_or_morphotype",
       "image_count": 0,
       "local_path": "数据集/2009/Chaetoceros_didymus_flagellate",
-      "sample_images": []
+      "sample_images": [],
+      "sample_features": []
     },
     {
       "label": "Chaetoceros_flagellate",
@@ -189,6 +369,22 @@
       "local_path": "数据集/2009/Chaetoceros_flagellate",
       "sample_images": [
         "public/dataset_samples/2009/chaetoceros_flagellate/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/chaetoceros_flagellate/01.png",
+          "features": {
+            "width": 196,
+            "height": 145,
+            "aspect_ratio": 1.3517241379310345,
+            "mean_intensity": 181.84574468085106,
+            "contrast": 10.831832666429792,
+            "dark_fraction": 0.11569148936170212,
+            "very_dark_fraction": 0.0,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.3617021276595744
+          }
+        }
       ]
     },
     {
@@ -201,6 +397,22 @@
       "local_path": "数据集/2009/Chaetoceros_other",
       "sample_images": [
         "public/dataset_samples/2009/chaetoceros_other/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/chaetoceros_other/01.png",
+          "features": {
+            "width": 613,
+            "height": 287,
+            "aspect_ratio": 2.1358885017421603,
+            "mean_intensity": 190.6765625,
+            "contrast": 21.294000344782418,
+            "dark_fraction": 0.15520833333333334,
+            "very_dark_fraction": 0.0036458333333333334,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 2.1333333333333333
+          }
+        }
       ]
     },
     {
@@ -213,6 +425,22 @@
       "local_path": "数据集/2009/Chaetoceros_pennate",
       "sample_images": [
         "public/dataset_samples/2009/chaetoceros_pennate/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/chaetoceros_pennate/01.png",
+          "features": {
+            "width": 230,
+            "height": 154,
+            "aspect_ratio": 1.4935064935064934,
+            "mean_intensity": 183.98800872093022,
+            "contrast": 25.53756783141476,
+            "dark_fraction": 0.21148255813953487,
+            "very_dark_fraction": 0.015261627906976744,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.4883720930232558
+          }
+        }
       ]
     },
     {
@@ -225,6 +453,22 @@
       "local_path": "数据集/2009/Chrysochromulina",
       "sample_images": [
         "public/dataset_samples/2009/chrysochromulina/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/chrysochromulina/01.png",
+          "features": {
+            "width": 155,
+            "height": 61,
+            "aspect_ratio": 2.540983606557377,
+            "mean_intensity": 198.800625,
+            "contrast": 23.822696627572938,
+            "dark_fraction": 0.100625,
+            "very_dark_fraction": 0.00375,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 2.56
+          }
+        }
       ]
     },
     {
@@ -237,6 +481,22 @@
       "local_path": "数据集/2009/Ciliate_mix",
       "sample_images": [
         "public/dataset_samples/2009/ciliate_mix/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/ciliate_mix/01.png",
+          "features": {
+            "width": 172,
+            "height": 95,
+            "aspect_ratio": 1.8105263157894738,
+            "mean_intensity": 160.26160714285714,
+            "contrast": 34.77554750913275,
+            "dark_fraction": 0.8392857142857143,
+            "very_dark_fraction": 0.11294642857142857,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.8285714285714285
+          }
+        }
       ]
     },
     {
@@ -249,6 +509,22 @@
       "local_path": "数据集/2009/clusterflagellate",
       "sample_images": [
         "public/dataset_samples/2009/clusterflagellate/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/clusterflagellate/01.png",
+          "features": {
+            "width": 188,
+            "height": 136,
+            "aspect_ratio": 1.3823529411764706,
+            "mean_intensity": 153.4663722826087,
+            "contrast": 60.40146674041959,
+            "dark_fraction": 0.3413722826086957,
+            "very_dark_fraction": 0.25679347826086957,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.391304347826087
+          }
+        }
       ]
     },
     {
@@ -261,6 +537,22 @@
       "local_path": "数据集/2009/Cochlodinium",
       "sample_images": [
         "public/dataset_samples/2009/cochlodinium/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/cochlodinium/01.png",
+          "features": {
+            "width": 313,
+            "height": 179,
+            "aspect_ratio": 1.7486033519553073,
+            "mean_intensity": 116.52449324324324,
+            "contrast": 63.390029600748235,
+            "dark_fraction": 0.816722972972973,
+            "very_dark_fraction": 0.4527027027027027,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.7297297297297298
+          }
+        }
       ]
     },
     {
@@ -273,6 +565,22 @@
       "local_path": "数据集/2009/Corethron",
       "sample_images": [
         "public/dataset_samples/2009/corethron/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/corethron/01.png",
+          "features": {
+            "width": 196,
+            "height": 104,
+            "aspect_ratio": 1.8846153846153846,
+            "mean_intensity": 169.0749080882353,
+            "contrast": 27.85290595962949,
+            "dark_fraction": 0.40119485294117646,
+            "very_dark_fraction": 0.04044117647058824,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.8823529411764706
+          }
+        }
       ]
     },
     {
@@ -285,6 +593,22 @@
       "local_path": "数据集/2009/Coscinodiscus",
       "sample_images": [
         "public/dataset_samples/2009/coscinodiscus/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/coscinodiscus/01.png",
+          "features": {
+            "width": 413,
+            "height": 345,
+            "aspect_ratio": 1.1971014492753622,
+            "mean_intensity": 129.77889150943398,
+            "contrast": 46.98105351455293,
+            "dark_fraction": 0.676002358490566,
+            "very_dark_fraction": 0.40064858490566035,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.2075471698113207
+          }
+        }
       ]
     },
     {
@@ -297,6 +621,22 @@
       "local_path": "数据集/2009/Cylindrotheca",
       "sample_images": [
         "public/dataset_samples/2009/cylindrotheca/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/cylindrotheca/01.png",
+          "features": {
+            "width": 155,
+            "height": 45,
+            "aspect_ratio": 3.4444444444444446,
+            "mean_intensity": 167.7985197368421,
+            "contrast": 17.395449848750676,
+            "dark_fraction": 0.962171052631579,
+            "very_dark_fraction": 0.006578947368421052,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 3.3684210526315788
+          }
+        }
       ]
     },
     {
@@ -309,6 +649,22 @@
       "local_path": "数据集/2009/DactFragCerataul",
       "sample_images": [
         "public/dataset_samples/2009/dactfragcerataul/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/dactfragcerataul/01.png",
+          "features": {
+            "width": 513,
+            "height": 78,
+            "aspect_ratio": 6.576923076923077,
+            "mean_intensity": 173.9,
+            "contrast": 16.0362674896623,
+            "dark_fraction": 0.4796875,
+            "very_dark_fraction": 0.0,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 6.4
+          }
+        }
       ]
     },
     {
@@ -321,6 +677,22 @@
       "local_path": "数据集/2009/Dactyliosolen",
       "sample_images": [
         "public/dataset_samples/2009/dactyliosolen/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/dactyliosolen/01.png",
+          "features": {
+            "width": 172,
+            "height": 78,
+            "aspect_ratio": 2.2051282051282053,
+            "mean_intensity": 184.671875,
+            "contrast": 22.585817804120502,
+            "dark_fraction": 0.12661637931034483,
+            "very_dark_fraction": 0.023168103448275863,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 2.206896551724138
+          }
+        }
       ]
     },
     {
@@ -333,6 +705,22 @@
       "local_path": "数据集/2009/Delphineis",
       "sample_images": [
         "public/dataset_samples/2009/delphineis/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/delphineis/01.png",
+          "features": {
+            "width": 322,
+            "height": 245,
+            "aspect_ratio": 1.3142857142857143,
+            "mean_intensity": 136.79751275510205,
+            "contrast": 58.35621507775644,
+            "dark_fraction": 0.6208545918367347,
+            "very_dark_fraction": 0.3010204081632653,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.3061224489795917
+          }
+        }
       ]
     },
     {
@@ -345,6 +733,22 @@
       "local_path": "数据集/2009/detritus",
       "sample_images": [
         "public/dataset_samples/2009/detritus/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/detritus/01.png",
+          "features": {
+            "width": 330,
+            "height": 203,
+            "aspect_ratio": 1.625615763546798,
+            "mean_intensity": 149.71434294871796,
+            "contrast": 47.624824712487985,
+            "dark_fraction": 0.6746794871794872,
+            "very_dark_fraction": 0.1578525641025641,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.641025641025641
+          }
+        }
       ]
     },
     {
@@ -357,6 +761,22 @@
       "local_path": "数据集/2009/diatom_flagellate",
       "sample_images": [
         "public/dataset_samples/2009/diatom_flagellate/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/diatom_flagellate/01.png",
+          "features": {
+            "width": 255,
+            "height": 120,
+            "aspect_ratio": 2.125,
+            "mean_intensity": 169.265625,
+            "contrast": 29.573306968042,
+            "dark_fraction": 0.40520833333333334,
+            "very_dark_fraction": 0.0609375,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 2.1333333333333333
+          }
+        }
       ]
     },
     {
@@ -369,6 +789,22 @@
       "local_path": "数据集/2009/Dictyocha",
       "sample_images": [
         "public/dataset_samples/2009/dictyocha/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/dictyocha/01.png",
+          "features": {
+            "width": 180,
+            "height": 129,
+            "aspect_ratio": 1.3953488372093024,
+            "mean_intensity": 171.43546195652175,
+            "contrast": 38.67911529289345,
+            "dark_fraction": 0.25985054347826086,
+            "very_dark_fraction": 0.09544836956521739,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.391304347826087
+          }
+        }
       ]
     },
     {
@@ -381,6 +817,22 @@
       "local_path": "数据集/2009/Didinium_sp",
       "sample_images": [
         "public/dataset_samples/2009/didinium_sp/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/didinium_sp/01.png",
+          "features": {
+            "width": 372,
+            "height": 328,
+            "aspect_ratio": 1.1341463414634145,
+            "mean_intensity": 142.16713169642858,
+            "contrast": 67.06991140337642,
+            "dark_fraction": 0.4525669642857143,
+            "very_dark_fraction": 0.30636160714285715,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.1428571428571428
+          }
+        }
       ]
     },
     {
@@ -393,6 +845,22 @@
       "local_path": "数据集/2009/dino30",
       "sample_images": [
         "public/dataset_samples/2009/dino30/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/dino30/01.png",
+          "features": {
+            "width": 171,
+            "height": 95,
+            "aspect_ratio": 1.8,
+            "mean_intensity": 158.46354166666666,
+            "contrast": 41.01691796903833,
+            "dark_fraction": 0.4943576388888889,
+            "very_dark_fraction": 0.14453125,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.7777777777777777
+          }
+        }
       ]
     },
     {
@@ -405,6 +873,22 @@
       "local_path": "数据集/2009/dino_large1",
       "sample_images": [
         "public/dataset_samples/2009/dino_large1/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/dino_large1/01.png",
+          "features": {
+            "width": 205,
+            "height": 137,
+            "aspect_ratio": 1.4963503649635037,
+            "mean_intensity": 142.98401162790697,
+            "contrast": 39.6049684186432,
+            "dark_fraction": 0.9978197674418605,
+            "very_dark_fraction": 0.16424418604651161,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.4883720930232558
+          }
+        }
       ]
     },
     {
@@ -417,6 +901,22 @@
       "local_path": "数据集/2009/Dinobryon",
       "sample_images": [
         "public/dataset_samples/2009/dinobryon/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/dinobryon/01.png",
+          "features": {
+            "width": 230,
+            "height": 111,
+            "aspect_ratio": 2.0720720720720722,
+            "mean_intensity": 194.46522177419354,
+            "contrast": 7.550421916699162,
+            "dark_fraction": 0.05796370967741935,
+            "very_dark_fraction": 0.0,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 2.064516129032258
+          }
+        }
       ]
     },
     {
@@ -429,6 +929,22 @@
       "local_path": "数据集/2009/Dinophysis",
       "sample_images": [
         "public/dataset_samples/2009/dinophysis/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/dinophysis/01.png",
+          "features": {
+            "width": 280,
+            "height": 170,
+            "aspect_ratio": 1.6470588235294117,
+            "mean_intensity": 144.89022435897436,
+            "contrast": 46.321444824084324,
+            "dark_fraction": 0.6999198717948718,
+            "very_dark_fraction": 0.23397435897435898,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.641025641025641
+          }
+        }
       ]
     },
     {
@@ -441,6 +957,22 @@
       "local_path": "数据集/2009/Ditylum",
       "sample_images": [
         "public/dataset_samples/2009/ditylum/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/ditylum/01.png",
+          "features": {
+            "width": 763,
+            "height": 95,
+            "aspect_ratio": 8.031578947368422,
+            "mean_intensity": 160.341796875,
+            "contrast": 19.938047873882745,
+            "dark_fraction": 1.0,
+            "very_dark_fraction": 0.0390625,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 8.0
+          }
+        }
       ]
     },
     {
@@ -453,6 +985,22 @@
       "local_path": "数据集/2009/Ditylum_parasite",
       "sample_images": [
         "public/dataset_samples/2009/ditylum_parasite/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/ditylum_parasite/01.png",
+          "features": {
+            "width": 563,
+            "height": 112,
+            "aspect_ratio": 5.026785714285714,
+            "mean_intensity": 170.78485576923077,
+            "contrast": 11.395136929948425,
+            "dark_fraction": 0.9110576923076923,
+            "very_dark_fraction": 0.0,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 4.923076923076923
+          }
+        }
       ]
     },
     {
@@ -463,7 +1011,8 @@
       "taxonomic_rank": "species",
       "image_count": 0,
       "local_path": "数据集/2009/Emiliania_huxleyi",
-      "sample_images": []
+      "sample_images": [],
+      "sample_features": []
     },
     {
       "label": "Ephemera",
@@ -475,6 +1024,22 @@
       "local_path": "数据集/2009/Ephemera",
       "sample_images": [
         "public/dataset_samples/2009/ephemera/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/ephemera/01.png",
+          "features": {
+            "width": 305,
+            "height": 145,
+            "aspect_ratio": 2.103448275862069,
+            "mean_intensity": 144.64791666666667,
+            "contrast": 52.892845647211324,
+            "dark_fraction": 0.49375,
+            "very_dark_fraction": 0.31614583333333335,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 2.1333333333333333
+          }
+        }
       ]
     },
     {
@@ -487,6 +1052,22 @@
       "local_path": "数据集/2009/Eucampia",
       "sample_images": [
         "public/dataset_samples/2009/eucampia/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/eucampia/01.png",
+          "features": {
+            "width": 247,
+            "height": 170,
+            "aspect_ratio": 1.4529411764705882,
+            "mean_intensity": 177.50639204545453,
+            "contrast": 20.758177853032247,
+            "dark_fraction": 0.24254261363636365,
+            "very_dark_fraction": 0.0035511363636363635,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.4545454545454546
+          }
+        }
       ]
     },
     {
@@ -499,6 +1080,22 @@
       "local_path": "数据集/2009/Euglena",
       "sample_images": [
         "public/dataset_samples/2009/euglena/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/euglena/01.png",
+          "features": {
+            "width": 180,
+            "height": 70,
+            "aspect_ratio": 2.5714285714285716,
+            "mean_intensity": 163.110625,
+            "contrast": 42.0287358495277,
+            "dark_fraction": 0.3425,
+            "very_dark_fraction": 0.154375,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 2.56
+          }
+        }
       ]
     },
     {
@@ -511,6 +1108,22 @@
       "local_path": "数据集/2009/Euplotes_sp",
       "sample_images": [
         "public/dataset_samples/2009/euplotes_sp/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/euplotes_sp/01.png",
+          "features": {
+            "width": 214,
+            "height": 87,
+            "aspect_ratio": 2.4597701149425286,
+            "mean_intensity": 171.59314903846155,
+            "contrast": 26.0708119689083,
+            "dark_fraction": 0.32271634615384615,
+            "very_dark_fraction": 0.014423076923076924,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 2.4615384615384617
+          }
+        }
       ]
     },
     {
@@ -523,6 +1136,22 @@
       "local_path": "数据集/2009/flagellate_sp3",
       "sample_images": [
         "public/dataset_samples/2009/flagellate_sp3/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/flagellate_sp3/01.png",
+          "features": {
+            "width": 113,
+            "height": 45,
+            "aspect_ratio": 2.511111111111111,
+            "mean_intensity": 162.0775,
+            "contrast": 15.427945221253543,
+            "dark_fraction": 0.95125,
+            "very_dark_fraction": 0.020625,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 2.56
+          }
+        }
       ]
     },
     {
@@ -535,6 +1164,22 @@
       "local_path": "数据集/2009/G_delicatula_detritus",
       "sample_images": [
         "public/dataset_samples/2009/g_delicatula_detritus/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/g_delicatula_detritus/01.png",
+          "features": {
+            "width": 363,
+            "height": 103,
+            "aspect_ratio": 3.5242718446601944,
+            "mean_intensity": 172.95486111111111,
+            "contrast": 26.97587098238883,
+            "dark_fraction": 0.3741319444444444,
+            "very_dark_fraction": 0.03298611111111111,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 3.5555555555555554
+          }
+        }
       ]
     },
     {
@@ -547,6 +1192,22 @@
       "local_path": "数据集/2009/G_delicatula_external_parasite",
       "sample_images": [
         "public/dataset_samples/2009/g_delicatula_external_parasite/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/g_delicatula_external_parasite/01.png",
+          "features": {
+            "width": 1143,
+            "height": 87,
+            "aspect_ratio": 13.137931034482758,
+            "mean_intensity": 156.1,
+            "contrast": 18.421692376109206,
+            "dark_fraction": 0.865625,
+            "very_dark_fraction": 0.0,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 12.8
+          }
+        }
       ]
     },
     {
@@ -559,6 +1220,22 @@
       "local_path": "数据集/2009/G_delicatula_parasite",
       "sample_images": [
         "public/dataset_samples/2009/g_delicatula_parasite/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/g_delicatula_parasite/01.png",
+          "features": {
+            "width": 221,
+            "height": 61,
+            "aspect_ratio": 3.622950819672131,
+            "mean_intensity": 173.69184027777777,
+            "contrast": 18.24761217490113,
+            "dark_fraction": 0.3671875,
+            "very_dark_fraction": 0.006076388888888889,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 3.5555555555555554
+          }
+        }
       ]
     },
     {
@@ -571,6 +1248,22 @@
       "local_path": "数据集/2009/Gonyaulax",
       "sample_images": [
         "public/dataset_samples/2009/gonyaulax/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/gonyaulax/01.png",
+          "features": {
+            "width": 247,
+            "height": 178,
+            "aspect_ratio": 1.3876404494382022,
+            "mean_intensity": 128.84035326086956,
+            "contrast": 73.5873043448717,
+            "dark_fraction": 0.5662364130434783,
+            "very_dark_fraction": 0.31148097826086957,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.391304347826087
+          }
+        }
       ]
     },
     {
@@ -578,11 +1271,27 @@
       "species_id": "ifcb_guinardia_delicatula",
       "scientific_name": "Guinardia delicatula",
       "major_group": "硅藻",
-      "taxonomic_rank": "genus_or_morphotype",
+      "taxonomic_rank": "species",
       "image_count": 7394,
       "local_path": "数据集/2009/Guinardia_delicatula",
       "sample_images": [
         "public/dataset_samples/2009/guinardia_delicatula/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/guinardia_delicatula/01.png",
+          "features": {
+            "width": 1155,
+            "height": 79,
+            "aspect_ratio": 14.620253164556962,
+            "mean_intensity": 153.40234375,
+            "contrast": 13.629809729296882,
+            "dark_fraction": 1.0,
+            "very_dark_fraction": 0.0,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 16.0
+          }
+        }
       ]
     },
     {
@@ -590,11 +1299,27 @@
       "species_id": "ifcb_guinardia_flaccida",
       "scientific_name": "Guinardia flaccida",
       "major_group": "硅藻",
-      "taxonomic_rank": "genus_or_morphotype",
+      "taxonomic_rank": "species",
       "image_count": 241,
       "local_path": "数据集/2009/Guinardia_flaccida",
       "sample_images": [
         "public/dataset_samples/2009/guinardia_flaccida/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/guinardia_flaccida/01.png",
+          "features": {
+            "width": 288,
+            "height": 228,
+            "aspect_ratio": 1.263157894736842,
+            "mean_intensity": 171.48651960784315,
+            "contrast": 20.635680589141383,
+            "dark_fraction": 0.39246323529411764,
+            "very_dark_fraction": 0.00428921568627451,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.2549019607843137
+          }
+        }
       ]
     },
     {
@@ -602,11 +1327,27 @@
       "species_id": "ifcb_guinardia_striata",
       "scientific_name": "Guinardia striata",
       "major_group": "硅藻",
-      "taxonomic_rank": "genus_or_morphotype",
+      "taxonomic_rank": "species",
       "image_count": 1413,
       "local_path": "数据集/2009/Guinardia_striata",
       "sample_images": [
         "public/dataset_samples/2009/guinardia_striata/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/guinardia_striata/01.png",
+          "features": {
+            "width": 638,
+            "height": 278,
+            "aspect_ratio": 2.2949640287769784,
+            "mean_intensity": 165.44642857142858,
+            "contrast": 18.800035280036372,
+            "dark_fraction": 0.8275669642857143,
+            "very_dark_fraction": 0.005022321428571429,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 2.2857142857142856
+          }
+        }
       ]
     },
     {
@@ -619,6 +1360,22 @@
       "local_path": "数据集/2009/Gyrodinium",
       "sample_images": [
         "public/dataset_samples/2009/gyrodinium/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/gyrodinium/01.png",
+          "features": {
+            "width": 180,
+            "height": 95,
+            "aspect_ratio": 1.894736842105263,
+            "mean_intensity": 177.1374080882353,
+            "contrast": 44.551161905224454,
+            "dark_fraction": 0.2679227941176471,
+            "very_dark_fraction": 0.1171875,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.8823529411764706
+          }
+        }
       ]
     },
     {
@@ -629,7 +1386,8 @@
       "taxonomic_rank": "genus_or_morphotype",
       "image_count": 0,
       "local_path": "数据集/2009/Hemiaulus",
-      "sample_images": []
+      "sample_images": [],
+      "sample_features": []
     },
     {
       "label": "Heterocapsa_triquetra",
@@ -641,6 +1399,22 @@
       "local_path": "数据集/2009/Heterocapsa_triquetra",
       "sample_images": [
         "public/dataset_samples/2009/heterocapsa_triquetra/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/heterocapsa_triquetra/01.png",
+          "features": {
+            "width": 147,
+            "height": 86,
+            "aspect_ratio": 1.7093023255813953,
+            "mean_intensity": 160.77111486486487,
+            "contrast": 49.90291226106403,
+            "dark_fraction": 0.30701013513513514,
+            "very_dark_fraction": 0.18116554054054054,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.7297297297297298
+          }
+        }
       ]
     },
     {
@@ -651,7 +1425,8 @@
       "taxonomic_rank": "genus_or_morphotype",
       "image_count": 0,
       "local_path": "数据集/2009/Karenia",
-      "sample_images": []
+      "sample_images": [],
+      "sample_features": []
     },
     {
       "label": "Katodinium_or_Torodinium",
@@ -663,6 +1438,22 @@
       "local_path": "数据集/2009/Katodinium_or_Torodinium",
       "sample_images": [
         "public/dataset_samples/2009/katodinium_or_torodinium/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/katodinium_or_torodinium/01.png",
+          "features": {
+            "width": 205,
+            "height": 70,
+            "aspect_ratio": 2.9285714285714284,
+            "mean_intensity": 156.43110795454547,
+            "contrast": 32.458204303586264,
+            "dark_fraction": 0.9580965909090909,
+            "very_dark_fraction": 0.10369318181818182,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 2.909090909090909
+          }
+        }
       ]
     },
     {
@@ -673,7 +1464,8 @@
       "taxonomic_rank": "morphotype",
       "image_count": 0,
       "local_path": "数据集/2009/kiteflagellates",
-      "sample_images": []
+      "sample_images": [],
+      "sample_features": []
     },
     {
       "label": "Laboea_strobila",
@@ -685,6 +1477,22 @@
       "local_path": "数据集/2009/Laboea_strobila",
       "sample_images": [
         "public/dataset_samples/2009/laboea_strobila/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/laboea_strobila/01.png",
+          "features": {
+            "width": 480,
+            "height": 212,
+            "aspect_ratio": 2.2641509433962264,
+            "mean_intensity": 146.40122767857142,
+            "contrast": 62.35967513797866,
+            "dark_fraction": 0.38448660714285715,
+            "very_dark_fraction": 0.23716517857142858,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 2.2857142857142856
+          }
+        }
       ]
     },
     {
@@ -697,6 +1505,22 @@
       "local_path": "数据集/2009/Lauderia",
       "sample_images": [
         "public/dataset_samples/2009/lauderia/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/lauderia/01.png",
+          "features": {
+            "width": 714,
+            "height": 170,
+            "aspect_ratio": 4.2,
+            "mean_intensity": 162.70208333333332,
+            "contrast": 24.58168347217881,
+            "dark_fraction": 0.540625,
+            "very_dark_fraction": 0.0,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 4.266666666666667
+          }
+        }
       ]
     },
     {
@@ -709,6 +1533,22 @@
       "local_path": "数据集/2009/Leegaardiella_ovalis",
       "sample_images": [
         "public/dataset_samples/2009/leegaardiella_ovalis/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/leegaardiella_ovalis/01.png",
+          "features": {
+            "width": 205,
+            "height": 112,
+            "aspect_ratio": 1.8303571428571428,
+            "mean_intensity": 164.6950892857143,
+            "contrast": 23.977265515466332,
+            "dark_fraction": 0.8584821428571429,
+            "very_dark_fraction": 0.03214285714285714,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.8285714285714285
+          }
+        }
       ]
     },
     {
@@ -721,6 +1561,22 @@
       "local_path": "数据集/2009/Leptocylindrus",
       "sample_images": [
         "public/dataset_samples/2009/leptocylindrus/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/leptocylindrus/01.png",
+          "features": {
+            "width": 238,
+            "height": 45,
+            "aspect_ratio": 5.288888888888889,
+            "mean_intensity": 179.96875,
+            "contrast": 12.422323760237722,
+            "dark_fraction": 0.2916666666666667,
+            "very_dark_fraction": 0.0,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 5.333333333333333
+          }
+        }
       ]
     },
     {
@@ -728,10 +1584,11 @@
       "species_id": "ifcb_leptocylindrus_mediterraneus",
       "scientific_name": "Leptocylindrus mediterraneus",
       "major_group": "硅藻",
-      "taxonomic_rank": "genus_or_morphotype",
+      "taxonomic_rank": "species",
       "image_count": 0,
       "local_path": "数据集/2009/Leptocylindrus_mediterraneus",
-      "sample_images": []
+      "sample_images": [],
+      "sample_features": []
     },
     {
       "label": "Licmophora",
@@ -743,6 +1600,22 @@
       "local_path": "数据集/2009/Licmophora",
       "sample_images": [
         "public/dataset_samples/2009/licmophora/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/licmophora/01.png",
+          "features": {
+            "width": 313,
+            "height": 86,
+            "aspect_ratio": 3.63953488372093,
+            "mean_intensity": 167.58854166666666,
+            "contrast": 28.935317123541786,
+            "dark_fraction": 0.4375,
+            "very_dark_fraction": 0.016493055555555556,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 3.5555555555555554
+          }
+        }
       ]
     },
     {
@@ -755,6 +1628,22 @@
       "local_path": "数据集/2009/Mesodinium_sp",
       "sample_images": [
         "public/dataset_samples/2009/mesodinium_sp/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/mesodinium_sp/01.png",
+          "features": {
+            "width": 163,
+            "height": 61,
+            "aspect_ratio": 2.6721311475409837,
+            "mean_intensity": 165.853515625,
+            "contrast": 29.332571763931888,
+            "dark_fraction": 0.8268229166666666,
+            "very_dark_fraction": 0.07161458333333333,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 2.6666666666666665
+          }
+        }
       ]
     },
     {
@@ -767,6 +1656,22 @@
       "local_path": "数据集/2009/mix",
       "sample_images": [
         "public/dataset_samples/2009/mix/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/mix/01.png",
+          "features": {
+            "width": 105,
+            "height": 45,
+            "aspect_ratio": 2.3333333333333335,
+            "mean_intensity": 179.38888888888889,
+            "contrast": 10.99496587949949,
+            "dark_fraction": 0.12789351851851852,
+            "very_dark_fraction": 0.0,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 2.3703703703703702
+          }
+        }
       ]
     },
     {
@@ -779,6 +1684,22 @@
       "local_path": "数据集/2009/mix_elongated",
       "sample_images": [
         "public/dataset_samples/2009/mix_elongated/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/mix_elongated/01.png",
+          "features": {
+            "width": 105,
+            "height": 37,
+            "aspect_ratio": 2.8378378378378377,
+            "mean_intensity": 175.03396739130434,
+            "contrast": 15.008428375525684,
+            "dark_fraction": 0.49184782608695654,
+            "very_dark_fraction": 0.0020380434782608695,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 2.782608695652174
+          }
+        }
       ]
     },
     {
@@ -791,6 +1712,22 @@
       "local_path": "数据集/2009/Odontella",
       "sample_images": [
         "public/dataset_samples/2009/odontella/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/odontella/01.png",
+          "features": {
+            "width": 505,
+            "height": 328,
+            "aspect_ratio": 1.5396341463414633,
+            "mean_intensity": 156.62760416666666,
+            "contrast": 46.942642590369,
+            "dark_fraction": 0.38578869047619047,
+            "very_dark_fraction": 0.17633928571428573,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.5238095238095237
+          }
+        }
       ]
     },
     {
@@ -803,6 +1740,22 @@
       "local_path": "数据集/2009/other_interaction",
       "sample_images": [
         "public/dataset_samples/2009/other_interaction/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/other_interaction/01.png",
+          "features": {
+            "width": 1188,
+            "height": 920,
+            "aspect_ratio": 1.291304347826087,
+            "mean_intensity": 198.8903125,
+            "contrast": 10.785066349000536,
+            "dark_fraction": 0.055,
+            "very_dark_fraction": 0.0,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.28
+          }
+        }
       ]
     },
     {
@@ -815,6 +1768,22 @@
       "local_path": "数据集/2009/Paralia",
       "sample_images": [
         "public/dataset_samples/2009/paralia/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/paralia/01.png",
+          "features": {
+            "width": 439,
+            "height": 112,
+            "aspect_ratio": 3.919642857142857,
+            "mean_intensity": 134.4169921875,
+            "contrast": 60.911203816113044,
+            "dark_fraction": 0.5498046875,
+            "very_dark_fraction": 0.33984375,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 4.0
+          }
+        }
       ]
     },
     {
@@ -827,6 +1796,22 @@
       "local_path": "数据集/2009/Parvicorbicula_socialis",
       "sample_images": [
         "public/dataset_samples/2009/parvicorbicula_socialis/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/parvicorbicula_socialis/01.png",
+          "features": {
+            "width": 273,
+            "height": 153,
+            "aspect_ratio": 1.7843137254901962,
+            "mean_intensity": 179.60590277777777,
+            "contrast": 14.757621614364899,
+            "dark_fraction": 0.2877604166666667,
+            "very_dark_fraction": 0.002170138888888889,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.7777777777777777
+          }
+        }
       ]
     },
     {
@@ -839,6 +1824,22 @@
       "local_path": "数据集/2009/pennate",
       "sample_images": [
         "public/dataset_samples/2009/pennate/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/pennate/01.png",
+          "features": {
+            "width": 264,
+            "height": 70,
+            "aspect_ratio": 3.7714285714285714,
+            "mean_intensity": 161.58547794117646,
+            "contrast": 29.832683705140976,
+            "dark_fraction": 0.5386029411764706,
+            "very_dark_fraction": 0.043198529411764705,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 3.764705882352941
+          }
+        }
       ]
     },
     {
@@ -851,6 +1852,22 @@
       "local_path": "数据集/2009/pennate_morphotype1",
       "sample_images": [
         "public/dataset_samples/2009/pennate_morphotype1/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/pennate_morphotype1/01.png",
+          "features": {
+            "width": 263,
+            "height": 312,
+            "aspect_ratio": 1.1863117870722433,
+            "mean_intensity": 164.86111111111111,
+            "contrast": 28.654659414706703,
+            "dark_fraction": 0.6316550925925926,
+            "very_dark_fraction": 0.048900462962962965,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.1851851851851851
+          }
+        }
       ]
     },
     {
@@ -863,6 +1880,22 @@
       "local_path": "数据集/2009/pennates_on_diatoms",
       "sample_images": [
         "public/dataset_samples/2009/pennates_on_diatoms/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/pennates_on_diatoms/01.png",
+          "features": {
+            "width": 793,
+            "height": 153,
+            "aspect_ratio": 5.183006535947713,
+            "mean_intensity": 154.65625,
+            "contrast": 34.8499994395624,
+            "dark_fraction": 0.5911458333333334,
+            "very_dark_fraction": 0.11328125,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 5.333333333333333
+          }
+        }
       ]
     },
     {
@@ -875,6 +1908,22 @@
       "local_path": "数据集/2009/Phaeocystis",
       "sample_images": [
         "public/dataset_samples/2009/phaeocystis/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/phaeocystis/01.png",
+          "features": {
+            "width": 443,
+            "height": 386,
+            "aspect_ratio": 1.1476683937823835,
+            "mean_intensity": 167.830078125,
+            "contrast": 19.731608168910018,
+            "dark_fraction": 0.6325334821428571,
+            "very_dark_fraction": 0.010323660714285714,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.1428571428571428
+          }
+        }
       ]
     },
     {
@@ -887,6 +1936,22 @@
       "local_path": "数据集/2009/Pleuronema_sp",
       "sample_images": [
         "public/dataset_samples/2009/pleuronema_sp/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/pleuronema_sp/01.png",
+          "features": {
+            "width": 322,
+            "height": 278,
+            "aspect_ratio": 1.158273381294964,
+            "mean_intensity": 112.14261363636363,
+            "contrast": 75.82029518111047,
+            "dark_fraction": 0.65,
+            "very_dark_fraction": 0.43778409090909093,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.1636363636363636
+          }
+        }
       ]
     },
     {
@@ -899,6 +1964,22 @@
       "local_path": "数据集/2009/Pleurosigma",
       "sample_images": [
         "public/dataset_samples/2009/pleurosigma/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/pleurosigma/01.png",
+          "features": {
+            "width": 472,
+            "height": 120,
+            "aspect_ratio": 3.933333333333333,
+            "mean_intensity": 143.4736328125,
+            "contrast": 50.356068946765724,
+            "dark_fraction": 0.517578125,
+            "very_dark_fraction": 0.294921875,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 4.0
+          }
+        }
       ]
     },
     {
@@ -911,6 +1992,22 @@
       "local_path": "数据集/2009/pollen",
       "sample_images": [
         "public/dataset_samples/2009/pollen/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/pollen/01.png",
+          "features": {
+            "width": 364,
+            "height": 179,
+            "aspect_ratio": 2.0335195530726256,
+            "mean_intensity": 125.54939516129032,
+            "contrast": 76.65960566532549,
+            "dark_fraction": 0.5514112903225806,
+            "very_dark_fraction": 0.3377016129032258,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 2.064516129032258
+          }
+        }
       ]
     },
     {
@@ -923,6 +2020,22 @@
       "local_path": "数据集/2009/Prorocentrum",
       "sample_images": [
         "public/dataset_samples/2009/prorocentrum/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/prorocentrum/01.png",
+          "features": {
+            "width": 214,
+            "height": 137,
+            "aspect_ratio": 1.562043795620438,
+            "mean_intensity": 141.23170731707316,
+            "contrast": 64.21904541042736,
+            "dark_fraction": 0.4813262195121951,
+            "very_dark_fraction": 0.29115853658536583,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.5609756097560976
+          }
+        }
       ]
     },
     {
@@ -935,6 +2048,22 @@
       "local_path": "数据集/2009/Proterythropsis_sp",
       "sample_images": [
         "public/dataset_samples/2009/proterythropsis_sp/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/proterythropsis_sp/01.png",
+          "features": {
+            "width": 163,
+            "height": 87,
+            "aspect_ratio": 1.8735632183908046,
+            "mean_intensity": 158.4347426470588,
+            "contrast": 45.55684238988377,
+            "dark_fraction": 0.44715073529411764,
+            "very_dark_fraction": 0.15716911764705882,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.8823529411764706
+          }
+        }
       ]
     },
     {
@@ -947,6 +2076,22 @@
       "local_path": "数据集/2009/Protoperidinium",
       "sample_images": [
         "public/dataset_samples/2009/protoperidinium/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/protoperidinium/01.png",
+          "features": {
+            "width": 172,
+            "height": 137,
+            "aspect_ratio": 1.2554744525547445,
+            "mean_intensity": 146.85539215686273,
+            "contrast": 43.76259533364548,
+            "dark_fraction": 0.9613970588235294,
+            "very_dark_fraction": 0.18259803921568626,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.2549019607843137
+          }
+        }
       ]
     },
     {
@@ -959,6 +2104,22 @@
       "local_path": "数据集/2009/Pseudochattonella_farcimen",
       "sample_images": [
         "public/dataset_samples/2009/pseudochattonella_farcimen/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/pseudochattonella_farcimen/01.png",
+          "features": {
+            "width": 172,
+            "height": 70,
+            "aspect_ratio": 2.4571428571428573,
+            "mean_intensity": 161.19651442307693,
+            "contrast": 40.43457396219972,
+            "dark_fraction": 0.4092548076923077,
+            "very_dark_fraction": 0.13822115384615385,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 2.4615384615384617
+          }
+        }
       ]
     },
     {
@@ -971,6 +2132,22 @@
       "local_path": "数据集/2009/Pseudonitzschia",
       "sample_images": [
         "public/dataset_samples/2009/pseudonitzschia/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/pseudonitzschia/01.png",
+          "features": {
+            "width": 1218,
+            "height": 70,
+            "aspect_ratio": 17.4,
+            "mean_intensity": 176.296875,
+            "contrast": 7.1221039892980365,
+            "dark_fraction": 0.73046875,
+            "very_dark_fraction": 0.0,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 16.0
+          }
+        }
       ]
     },
     {
@@ -983,6 +2160,22 @@
       "local_path": "数据集/2009/Pyramimonas_longicauda",
       "sample_images": [
         "public/dataset_samples/2009/pyramimonas_longicauda/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/pyramimonas_longicauda/01.png",
+          "features": {
+            "width": 130,
+            "height": 86,
+            "aspect_ratio": 1.5116279069767442,
+            "mean_intensity": 175.30803571428572,
+            "contrast": 21.823518898059554,
+            "dark_fraction": 0.20684523809523808,
+            "very_dark_fraction": 0.027901785714285716,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.5238095238095237
+          }
+        }
       ]
     },
     {
@@ -995,6 +2188,22 @@
       "local_path": "数据集/2009/Rhizosolenia",
       "sample_images": [
         "public/dataset_samples/2009/rhizosolenia/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/rhizosolenia/01.png",
+          "features": {
+            "width": 846,
+            "height": 70,
+            "aspect_ratio": 12.085714285714285,
+            "mean_intensity": 161.41875,
+            "contrast": 16.70141157020867,
+            "dark_fraction": 0.903125,
+            "very_dark_fraction": 0.0,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 12.8
+          }
+        }
       ]
     },
     {
@@ -1007,6 +2216,22 @@
       "local_path": "数据集/2009/Skeletonema",
       "sample_images": [
         "public/dataset_samples/2009/skeletonema/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/skeletonema/01.png",
+          "features": {
+            "width": 380,
+            "height": 61,
+            "aspect_ratio": 6.229508196721311,
+            "mean_intensity": 176.9109375,
+            "contrast": 16.26422086578677,
+            "dark_fraction": 0.33125,
+            "very_dark_fraction": 0.0,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 6.4
+          }
+        }
       ]
     },
     {
@@ -1019,6 +2244,22 @@
       "local_path": "数据集/2009/spore",
       "sample_images": [
         "public/dataset_samples/2009/spore/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/spore/01.png",
+          "features": {
+            "width": 239,
+            "height": 128,
+            "aspect_ratio": 1.8671875,
+            "mean_intensity": 182.72610294117646,
+            "contrast": 21.16297879736306,
+            "dark_fraction": 0.20220588235294118,
+            "very_dark_fraction": 0.013786764705882353,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.8823529411764706
+          }
+        }
       ]
     },
     {
@@ -1031,6 +2272,22 @@
       "local_path": "数据集/2009/Stephanopyxis",
       "sample_images": [
         "public/dataset_samples/2009/stephanopyxis/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/stephanopyxis/01.png",
+          "features": {
+            "width": 801,
+            "height": 154,
+            "aspect_ratio": 5.201298701298701,
+            "mean_intensity": 149.39583333333334,
+            "contrast": 31.46504481387066,
+            "dark_fraction": 0.69140625,
+            "very_dark_fraction": 0.01953125,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 5.333333333333333
+          }
+        }
       ]
     },
     {
@@ -1043,6 +2300,22 @@
       "local_path": "数据集/2009/Strobilidium_morphotype1",
       "sample_images": [
         "public/dataset_samples/2009/strobilidium_morphotype1/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/strobilidium_morphotype1/01.png",
+          "features": {
+            "width": 430,
+            "height": 312,
+            "aspect_ratio": 1.3782051282051282,
+            "mean_intensity": 129.1148097826087,
+            "contrast": 69.25675193278295,
+            "dark_fraction": 0.6396059782608695,
+            "very_dark_fraction": 0.3216711956521739,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.391304347826087
+          }
+        }
       ]
     },
     {
@@ -1050,11 +2323,27 @@
       "species_id": "ifcb_strombidium_capitatum",
       "scientific_name": "Strombidium capitatum",
       "major_group": "纤毛虫",
-      "taxonomic_rank": "genus_or_morphotype",
+      "taxonomic_rank": "species",
       "image_count": 19,
       "local_path": "数据集/2009/Strombidium_capitatum",
       "sample_images": [
         "public/dataset_samples/2009/strombidium_capitatum/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/strombidium_capitatum/01.png",
+          "features": {
+            "width": 405,
+            "height": 311,
+            "aspect_ratio": 1.302250803858521,
+            "mean_intensity": 118.75701530612245,
+            "contrast": 60.12791118387949,
+            "dark_fraction": 0.9936224489795918,
+            "very_dark_fraction": 0.3364158163265306,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.3061224489795917
+          }
+        }
       ]
     },
     {
@@ -1062,11 +2351,27 @@
       "species_id": "ifcb_strombidium_conicum",
       "scientific_name": "Strombidium conicum",
       "major_group": "纤毛虫",
-      "taxonomic_rank": "genus_or_morphotype",
+      "taxonomic_rank": "species",
       "image_count": 13,
       "local_path": "数据集/2009/Strombidium_conicum",
       "sample_images": [
         "public/dataset_samples/2009/strombidium_conicum/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/strombidium_conicum/01.png",
+          "features": {
+            "width": 422,
+            "height": 195,
+            "aspect_ratio": 2.164102564102564,
+            "mean_intensity": 150.93020833333333,
+            "contrast": 49.50824135895555,
+            "dark_fraction": 0.48854166666666665,
+            "very_dark_fraction": 0.23489583333333333,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 2.1333333333333333
+          }
+        }
       ]
     },
     {
@@ -1074,11 +2379,27 @@
       "species_id": "ifcb_strombidium_inclinatum",
       "scientific_name": "Strombidium inclinatum",
       "major_group": "纤毛虫",
-      "taxonomic_rank": "genus_or_morphotype",
+      "taxonomic_rank": "species",
       "image_count": 86,
       "local_path": "数据集/2009/Strombidium_inclinatum",
       "sample_images": [
         "public/dataset_samples/2009/strombidium_inclinatum/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/strombidium_inclinatum/01.png",
+          "features": {
+            "width": 255,
+            "height": 129,
+            "aspect_ratio": 1.9767441860465116,
+            "mean_intensity": 165.49609375,
+            "contrast": 29.99337466514415,
+            "dark_fraction": 0.45556640625,
+            "very_dark_fraction": 0.05908203125,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 2.0
+          }
+        }
       ]
     },
     {
@@ -1091,6 +2412,22 @@
       "local_path": "数据集/2009/Strombidium_morphotype1",
       "sample_images": [
         "public/dataset_samples/2009/strombidium_morphotype1/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/strombidium_morphotype1/01.png",
+          "features": {
+            "width": 372,
+            "height": 254,
+            "aspect_ratio": 1.4645669291338583,
+            "mean_intensity": 131.9236505681818,
+            "contrast": 58.7563058296004,
+            "dark_fraction": 0.9137073863636364,
+            "very_dark_fraction": 0.29332386363636365,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.4545454545454546
+          }
+        }
       ]
     },
     {
@@ -1103,6 +2440,22 @@
       "local_path": "数据集/2009/Strombidium_morphotype2",
       "sample_images": [
         "public/dataset_samples/2009/strombidium_morphotype2/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/strombidium_morphotype2/01.png",
+          "features": {
+            "width": 280,
+            "height": 153,
+            "aspect_ratio": 1.8300653594771241,
+            "mean_intensity": 127.35848214285714,
+            "contrast": 48.9103367819593,
+            "dark_fraction": 1.0,
+            "very_dark_fraction": 0.24598214285714284,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.8285714285714285
+          }
+        }
       ]
     },
     {
@@ -1110,11 +2463,27 @@
       "species_id": "ifcb_strombidium_oculatum",
       "scientific_name": "Strombidium oculatum",
       "major_group": "纤毛虫",
-      "taxonomic_rank": "genus_or_morphotype",
+      "taxonomic_rank": "species",
       "image_count": 25,
       "local_path": "数据集/2009/Strombidium_oculatum",
       "sample_images": [
         "public/dataset_samples/2009/strombidium_oculatum/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/strombidium_oculatum/01.png",
+          "features": {
+            "width": 163,
+            "height": 78,
+            "aspect_ratio": 2.08974358974359,
+            "mean_intensity": 176.59425403225808,
+            "contrast": 24.645985148079163,
+            "dark_fraction": 0.22328629032258066,
+            "very_dark_fraction": 0.023185483870967742,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 2.064516129032258
+          }
+        }
       ]
     },
     {
@@ -1122,11 +2491,27 @@
       "species_id": "ifcb_strombidium_wulffi",
       "scientific_name": "Strombidium wulffi",
       "major_group": "纤毛虫",
-      "taxonomic_rank": "genus_or_morphotype",
+      "taxonomic_rank": "species",
       "image_count": 65,
       "local_path": "数据集/2009/Strombidium_wulffi",
       "sample_images": [
         "public/dataset_samples/2009/strombidium_wulffi/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/strombidium_wulffi/01.png",
+          "features": {
+            "width": 272,
+            "height": 204,
+            "aspect_ratio": 1.3333333333333333,
+            "mean_intensity": 163.873046875,
+            "contrast": 31.413201388042566,
+            "dark_fraction": 0.52734375,
+            "very_dark_fraction": 0.0810546875,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.3333333333333333
+          }
+        }
       ]
     },
     {
@@ -1139,6 +2524,22 @@
       "local_path": "数据集/2009/Thalassionema",
       "sample_images": [
         "public/dataset_samples/2009/thalassionema/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/thalassionema/01.png",
+          "features": {
+            "width": 330,
+            "height": 262,
+            "aspect_ratio": 1.2595419847328244,
+            "mean_intensity": 162.7683823529412,
+            "contrast": 29.841405228485286,
+            "dark_fraction": 0.6927083333333334,
+            "very_dark_fraction": 0.06832107843137254,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.2549019607843137
+          }
+        }
       ]
     },
     {
@@ -1151,6 +2552,22 @@
       "local_path": "数据集/2009/Thalassiosira",
       "sample_images": [
         "public/dataset_samples/2009/thalassiosira/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/thalassiosira/01.png",
+          "features": {
+            "width": 205,
+            "height": 95,
+            "aspect_ratio": 2.1578947368421053,
+            "mean_intensity": 150.58541666666667,
+            "contrast": 45.06575052808643,
+            "dark_fraction": 0.9588541666666667,
+            "very_dark_fraction": 0.17239583333333333,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 2.1333333333333333
+          }
+        }
       ]
     },
     {
@@ -1163,6 +2580,22 @@
       "local_path": "数据集/2009/Thalassiosira_dirty",
       "sample_images": [
         "public/dataset_samples/2009/thalassiosira_dirty/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/thalassiosira_dirty/01.png",
+          "features": {
+            "width": 346,
+            "height": 95,
+            "aspect_ratio": 3.642105263157895,
+            "mean_intensity": 148.51388888888889,
+            "contrast": 42.402991592429586,
+            "dark_fraction": 0.7760416666666666,
+            "very_dark_fraction": 0.203125,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 3.5555555555555554
+          }
+        }
       ]
     },
     {
@@ -1175,6 +2608,22 @@
       "local_path": "数据集/2009/Tiarina_fusus",
       "sample_images": [
         "public/dataset_samples/2009/tiarina_fusus/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/tiarina_fusus/01.png",
+          "features": {
+            "width": 415,
+            "height": 128,
+            "aspect_ratio": 3.2421875,
+            "mean_intensity": 124.99140625,
+            "contrast": 62.29560895358083,
+            "dark_fraction": 0.971875,
+            "very_dark_fraction": 0.28515625,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 3.2
+          }
+        }
       ]
     },
     {
@@ -1187,6 +2636,22 @@
       "local_path": "数据集/2009/Tintinnid",
       "sample_images": [
         "public/dataset_samples/2009/tintinnid/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/tintinnid/01.png",
+          "features": {
+            "width": 346,
+            "height": 145,
+            "aspect_ratio": 2.386206896551724,
+            "mean_intensity": 130.74594907407408,
+            "contrast": 57.12621803367294,
+            "dark_fraction": 0.8987268518518519,
+            "very_dark_fraction": 0.30497685185185186,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 2.3703703703703702
+          }
+        }
       ]
     },
     {
@@ -1199,6 +2664,22 @@
       "local_path": "数据集/2009/Tontonia_appendiculariformis",
       "sample_images": [
         "public/dataset_samples/2009/tontonia_appendiculariformis/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/tontonia_appendiculariformis/01.png",
+          "features": {
+            "width": 230,
+            "height": 104,
+            "aspect_ratio": 2.2115384615384617,
+            "mean_intensity": 163.44234913793105,
+            "contrast": 18.82376053983001,
+            "dark_fraction": 0.9477370689655172,
+            "very_dark_fraction": 0.013469827586206896,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 2.206896551724138
+          }
+        }
       ]
     },
     {
@@ -1211,6 +2692,22 @@
       "local_path": "数据集/2009/Tontonia_gracillima",
       "sample_images": [
         "public/dataset_samples/2009/tontonia_gracillima/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/tontonia_gracillima/01.png",
+          "features": {
+            "width": 230,
+            "height": 87,
+            "aspect_ratio": 2.6436781609195403,
+            "mean_intensity": 185.369140625,
+            "contrast": 22.30143424925793,
+            "dark_fraction": 0.17122395833333334,
+            "very_dark_fraction": 0.010416666666666666,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 2.6666666666666665
+          }
+        }
       ]
     },
     {
@@ -1223,6 +2720,22 @@
       "local_path": "数据集/2009/zooplankton",
       "sample_images": [
         "public/dataset_samples/2009/zooplankton/01.png"
+      ],
+      "sample_features": [
+        {
+          "image": "public/dataset_samples/2009/zooplankton/01.png",
+          "features": {
+            "width": 414,
+            "height": 286,
+            "aspect_ratio": 1.4475524475524475,
+            "mean_intensity": 135.4861505681818,
+            "contrast": 45.27396660898424,
+            "dark_fraction": 0.8022017045454546,
+            "very_dark_fraction": 0.2830255681818182,
+            "bbox_extent": 1.0,
+            "bbox_aspect_ratio": 1.4545454545454546
+          }
+        }
       ]
     }
   ]

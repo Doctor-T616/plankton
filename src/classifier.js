@@ -183,12 +183,16 @@ export function classifyPlankton(features) {
     reasons.push("边界截断降低置信度");
   }
 
-  scientificName = latinNameForLabel(label) || latinNameForLabel(group);
+  const coarseLatinName = latinNameForLabel(label) || latinNameForLabel(group);
 
   return {
     label,
+    coarseLabel: label,
     group,
-    scientificName,
+    coarseGroup: group,
+    scientificName: "",
+    coarseLatinName,
+    taxonomicRank: "coarse",
     confidence: clamp(confidence, 0.05, 0.95),
     reasons
   };

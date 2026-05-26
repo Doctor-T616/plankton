@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { classifyPlankton, completenessScore, qualityFlags } from "../src/classifier.js";
-import { candidateSpeciesForPrediction, parseSpeciesCsv } from "../src/speciesLibrary.js";
+import { candidateSpeciesForPrediction, manualLabelLatinName, parseSpeciesCsv, speciesRankCandidatesForPrediction } from "../src/speciesLibrary.js";
+import { featureSimilarity, removeDuplicateObjects, thumbnailSimilarity } from "../src/visionUtils.js";
 
 const filament = classifyPlankton({
   area: 900,
@@ -65,7 +66,8 @@ const fishLarva = classifyPlankton({
   objectHeight: 50
 });
 assert.equal(fishLarva.label, "仔稚鱼/大型线形幼体");
-assert.equal(fishLarva.scientificName, "Teleostei larva");
+assert.equal(fishLarva.scientificName, "");
+assert.equal(fishLarva.coarseLatinName, "Teleostei larva");
 
 const decapodLarva = classifyPlankton({
   area: 4200,
@@ -81,7 +83,8 @@ const decapodLarva = classifyPlankton({
   objectHeight: 58
 });
 assert.equal(decapodLarva.label, "十足目/甲壳类幼体");
-assert.equal(decapodLarva.scientificName, "Decapoda larvae");
+assert.equal(decapodLarva.scientificName, "");
+assert.equal(decapodLarva.coarseLatinName, "Decapoda larvae");
 
 const nauplius = classifyPlankton({
   area: 480,
@@ -97,7 +100,8 @@ const nauplius = classifyPlankton({
   objectHeight: 25
 });
 assert.equal(nauplius.label, "桡足类无节幼体");
-assert.equal(nauplius.scientificName, "Copepoda nauplius");
+assert.equal(nauplius.scientificName, "");
+assert.equal(nauplius.coarseLatinName, "Copepoda nauplius");
 
 const radiolarianLike = classifyPlankton({
   area: 7300,
@@ -113,7 +117,8 @@ const radiolarianLike = classifyPlankton({
   objectHeight: 98
 });
 assert.equal(radiolarianLike.label, "放射虫/有孔虫");
-assert.equal(radiolarianLike.scientificName, "Radiolaria / Foraminifera");
+assert.equal(radiolarianLike.scientificName, "");
+assert.equal(radiolarianLike.coarseLatinName, "Radiolaria / Foraminifera");
 
 const species = parseSpeciesCsv(`species_id,scientific_name,chinese_name,major_group,taxonomic_rank,diagnostic_features
 navicula_sp,Navicula sp.,舟形藻属,硅藻,genus,舟形
@@ -122,5 +127,43 @@ fish_larva,Teleostei larva,硬骨鱼仔稚鱼,鱼类,life_stage,长体轴和眼�
 assert.equal(species.length, 3);
 assert.equal(candidateSpeciesForPrediction(species, filament)[0].species_id, "anabaena_sp");
 assert.equal(candidateSpeciesForPrediction(species, fishLarva)[0].species_id, "fish_larva");
+assert.equal(speciesRankCandidatesForPrediction(species, fishLarva).length, 0);
+assert.equal(manualLabelLatinName("species:navicula_sp", species), "");
+
+const speciesLevelRows = parseSpeciesCsv(`species_id,scientific_name,chinese_name,major_group,taxonomic_rank,diagnostic_features
+ifcb_chaetoceros_didymus,Chaetoceros didymus,角毛藻,硅藻,species,刚毛
+ifcb_chaetoceros,Chaetoceros,角毛藻属,硅藻,genus_or_morphotype,角毛藻属`);
+assert.equal(speciesRankCandidatesForPrediction(speciesLevelRows, { group: "硅藻", label: "硅藻" }).length, 1);
+assert.equal(manualLabelLatinName("species:ifcb_chaetoceros_didymus", speciesLevelRows), "Chaetoceros didymus");
+assert.equal(manualLabelLatinName("species:ifcb_chaetoceros", speciesLevelRows), "");
+
+const duplicateObjects = removeDuplicateObjects([
+  { bbox: { x: 10, y: 10, width: 120, height: 42 }, features: { area: 4200 } },
+  { bbox: { x: 30, y: 18, width: 35, height: 16 }, features: { area: 520 } },
+  { bbox: { x: 180, y: 10, width: 40, height: 40 }, features: { area: 900 } }
+]);
+assert.equal(duplicateObjects.length, 2);
+
+const darkThumb = new Array(64).fill(0.12);
+const lightThumb = new Array(64).fill(0.9);
+assert.ok(thumbnailSimilarity(darkThumb, lightThumb) < 0.12);
+assert.ok(featureSimilarity({
+  aspectRatio: 4,
+  meanIntensity: 140,
+  contrast: 30,
+  darkFraction: 0.4,
+  veryDarkFraction: 0.08,
+  extent: 0.5,
+  thumbnail: darkThumb
+}, {
+  aspect_ratio: 4,
+  mean_intensity: 140,
+  contrast: 30,
+  dark_fraction: 0.4,
+  very_dark_fraction: 0.08,
+  bbox_extent: 0.5,
+  bbox_aspect_ratio: 4,
+  thumbnail: lightThumb
+}) < 0.7);
 
 console.log("feature classifier tests passed");

@@ -1,11 +1,15 @@
 import { DEFAULT_TAXA, classifyPlankton, completenessScore, latinNameForLabel, qualityFlags } from "./classifier.js";
 import {
   candidateSpeciesForPrediction,
+  isSpeciesRank,
   loadDatasetLibrary,
+  loadSampleFeatureLibrary,
   loadSpeciesLibrary,
   manualLabelLatinName,
+  speciesRankCandidatesForPrediction,
   speciesDisplayName
 } from "./speciesLibrary.js";
+import { featureSimilarity, removeDuplicateObjects } from "./visionUtils.js";
 
 const state = {
   images: [],
@@ -14,6 +18,7 @@ const state = {
   taxa: [...DEFAULT_TAXA],
   species: [],
   ifcbDataset: null,
+  sampleFeatures: [],
   speciesSearch: "",
   settings: {
     sensitivity: 58,
@@ -58,6 +63,8 @@ const els = {
 };
 
 const mainCtx = els.mainCanvas.getContext("2d", { willReadFrequently: true });
+const SPECIES_CANDIDATE_MIN_SCORE = 0.84;
+const SPECIES_AUTO_PROMOTE_SCORE = 0.92;
 
 bindEvents();
 renderTaxa();
@@ -69,6 +76,11 @@ loadSpeciesLibrary().then((species) => {
 });
 loadDatasetLibrary().then((dataset) => {
   state.ifcbDataset = dataset;
+  render();
+});
+loadSampleFeatureLibrary().then((library) => {
+  state.sampleFeatures = library.samples || [];
+  reclassifySimilarity();
   render();
 });
 
@@ -185,6 +197,16 @@ function reprocessAll() {
   render();
 }
 
+function reclassifySimilarity() {
+  for (const image of state.images) {
+    for (const object of image.objects) {
+      const similarity = matchIfcbSample(object.features, object.prediction);
+      object.similarity = similarity;
+      applySimilarityPrediction(object.prediction, similarity);
+    }
+  }
+}
+
 function detectObjects(image) {
   const { width, height, imageData } = image;
   const gray = toGrayscale(imageData.data, width, height);
@@ -196,7 +218,6 @@ function detectObjects(image) {
 
   const components = connectedComponents(mask, width, height);
   const objects = [];
-  let index = 1;
 
   for (const component of components) {
     if (component.area < state.settings.minArea) continue;
@@ -206,10 +227,10 @@ function detectObjects(image) {
     const features = measureComponent(component, mask, gray, width, height, edgeTouch);
     const completeness = completenessScore(features);
     const prediction = classifyPlankton(features);
+    const similarity = matchIfcbSample(features, prediction);
+    applySimilarityPrediction(prediction, similarity);
     const flags = qualityFlags(features, completeness);
     objects.push({
-      id: `${image.id}-${index}`,
-      index,
       bbox: {
         x: component.minX,
         y: component.minY,
@@ -219,14 +240,20 @@ function detectObjects(image) {
       pixels: component.pixels,
       features,
       prediction,
+      similarity,
       completeness,
       flags,
       manualLabel: ""
     });
-    index += 1;
   }
 
-  return objects.sort((a, b) => a.bbox.y - b.bbox.y || a.bbox.x - b.bbox.x);
+  return removeDuplicateObjects(objects)
+    .sort((a, b) => a.bbox.y - b.bbox.y || a.bbox.x - b.bbox.x)
+    .map((object, index) => ({
+      ...object,
+      id: `${image.id}-${index + 1}`,
+      index: index + 1
+    }));
 }
 
 function toGrayscale(data, width, height) {
@@ -454,12 +481,19 @@ function measureComponent(component, mask, gray, width, height, edgeTouch) {
   const extent = component.area / boxArea;
   let perimeter = 0;
   let intensitySum = 0;
+  let squaredIntensitySum = 0;
   let boundaryTurns = 0;
+  let darkPixels = 0;
+  let veryDarkPixels = 0;
 
   for (const index of component.pixels) {
     const x = index % width;
     const y = Math.floor(index / width);
-    intensitySum += gray[index];
+    const intensity = gray[index];
+    intensitySum += intensity;
+    squaredIntensitySum += intensity * intensity;
+    if (intensity < 180) darkPixels += 1;
+    if (intensity < 100) veryDarkPixels += 1;
     let exposed = 0;
     if (x === 0 || !mask[index - 1]) exposed += 1;
     if (x === width - 1 || !mask[index + 1]) exposed += 1;
@@ -476,6 +510,8 @@ function measureComponent(component, mask, gray, width, height, edgeTouch) {
   const solidity = clamp(component.area / Math.max(component.area, convexProxy), 0, 1);
   const roughness = perimeter ? boundaryTurns / perimeter : 0;
   const holes = estimateHoles(component, mask, width, height);
+  const meanIntensity = intensitySum / component.area;
+  const variance = squaredIntensitySum / component.area - meanIntensity * meanIntensity;
 
   return {
     area: component.area,
@@ -487,10 +523,35 @@ function measureComponent(component, mask, gray, width, height, edgeTouch) {
     solidity,
     roughness,
     holes,
-    meanIntensity: intensitySum / component.area,
+    meanIntensity,
+    contrast: Math.sqrt(Math.max(0, variance)),
+    darkFraction: darkPixels / component.area,
+    veryDarkFraction: veryDarkPixels / component.area,
+    thumbnail: componentThumbnail(component, gray, width),
     perimeter,
     edgeTouch
   };
+}
+
+function componentThumbnail(component, gray, imageWidth) {
+  const size = 8;
+  const objectWidth = component.maxX - component.minX + 1;
+  const objectHeight = component.maxY - component.minY + 1;
+  const bins = new Array(size * size).fill(255);
+  const counts = new Array(size * size).fill(0);
+  for (const index of component.pixels) {
+    const x = index % imageWidth;
+    const y = Math.floor(index / imageWidth);
+    const bx = Math.min(size - 1, Math.floor(((x - component.minX) / Math.max(1, objectWidth)) * size));
+    const by = Math.min(size - 1, Math.floor(((y - component.minY) / Math.max(1, objectHeight)) * size));
+    const bin = by * size + bx;
+    bins[bin] += gray[index];
+    counts[bin] += 1;
+  }
+  return bins.map((sum, index) => {
+    if (!counts[index]) return 1;
+    return clamp((sum / counts[index]) / 255, 0, 1);
+  });
 }
 
 function estimateHoles(component, mask, width, height) {
@@ -621,9 +682,15 @@ function renderObjectGrid() {
     const meter = card.querySelector(".meter span");
     const cropCanvas = card.querySelector(".crop-canvas");
     const cropButton = card.querySelector(".crop-button");
+    const speciesCandidate = object.similarity?.speciesCandidate;
 
     title.textContent = `#${object.index} ${object.prediction.label} ${Math.round(object.prediction.confidence * 100)}%`;
     flags.textContent = object.flags.length ? object.flags.join(" · ") : "完整";
+    if (speciesCandidate) {
+      flags.textContent = `${flags.textContent} · 种级候选 ${speciesCandidate.scientificName} ${Math.round(speciesCandidate.score * 100)}%`;
+    } else if (object.similarity?.nearest) {
+      flags.textContent = `${flags.textContent} · 最近${object.similarity.nearest.rankLabel} ${Math.round(object.similarity.nearest.score * 100)}%`;
+    }
     meter.style.width = `${Math.round(object.completeness * 100)}%`;
     meter.style.background = object.completeness < 0.62 ? "#eab308" : "#0f766e";
 
@@ -655,10 +722,24 @@ function addLabelOptions(select, object) {
   select.append(empty);
 
   const candidates = candidateSpeciesForPrediction(state.species, object.prediction);
-  if (candidates.length) {
+  const speciesCandidates = speciesRankCandidatesForPrediction(state.species, object.prediction);
+  const nonSpeciesCandidates = candidates.filter((candidate) => !isSpeciesRank(candidate));
+  if (speciesCandidates.length) {
     const group = document.createElement("optgroup");
-    group.label = "候选属/阶段";
-    for (const species of candidates) {
+    group.label = "种级候选（二名法）";
+    for (const species of speciesCandidates) {
+      const option = document.createElement("option");
+      option.value = `species:${species.species_id}`;
+      option.textContent = speciesDisplayName(species);
+      group.append(option);
+    }
+    select.append(group);
+  }
+
+  if (nonSpeciesCandidates.length) {
+    const group = document.createElement("optgroup");
+    group.label = "属级/形态型候选";
+    for (const species of nonSpeciesCandidates) {
       const option = document.createElement("option");
       option.value = `species:${species.species_id}`;
       option.textContent = speciesDisplayName(species);
@@ -716,11 +797,18 @@ function renderTable() {
     for (const object of image.objects) {
       const row = document.createElement("tr");
       const status = object.flags.length ? object.flags.join("、") : "通过";
+      const speciesCandidate = object.similarity?.speciesCandidate;
+      const nearest = object.similarity?.nearest;
       row.innerHTML = `
         <td>${escapeHtml(image.name)}</td>
         <td>#${object.index}</td>
-        <td>${escapeHtml(object.prediction.label)}</td>
-        <td>${escapeHtml(object.prediction.scientificName || latinNameForLabel(object.prediction.label))}</td>
+        <td>${escapeHtml(object.prediction.coarseLabel || object.prediction.label)}</td>
+        <td>${escapeHtml(object.prediction.coarseLatinName || latinNameForLabel(object.prediction.label))}</td>
+        <td>${escapeHtml(speciesCandidate?.label || "")}</td>
+        <td>${escapeHtml(speciesCandidate?.scientificName || "")}</td>
+        <td>${speciesCandidate ? `${Math.round(speciesCandidate.score * 100)}%` : ""}</td>
+        <td>${escapeHtml(nearest?.label || "")}</td>
+        <td>${escapeHtml(nearest?.rankLabel || "")}</td>
         <td>${escapeHtml(displayManualLabel(object.manualLabel) || "待复核")}</td>
         <td>${escapeHtml(latinNameFromManualLabel(object.manualLabel))}</td>
         <td>${Math.round(object.prediction.confidence * 100)}%</td>
@@ -890,10 +978,18 @@ function toCsv() {
   const header = [
     "image",
     "object_id",
-    "prediction",
-    "prediction_latin_name",
+    "coarse_prediction",
+    "coarse_latin_name",
+    "prediction_rank",
+    "ifcb_species_candidate_label",
+    "ifcb_species_candidate_latin_name",
+    "ifcb_species_candidate_score",
+    "ifcb_nearest_label",
+    "ifcb_nearest_latin_name",
+    "ifcb_nearest_rank",
+    "ifcb_nearest_score",
     "manual_label",
-    "manual_latin_name",
+    "manual_species_latin_name",
     "manual_value",
     "manual_species_id",
     "confidence",
@@ -913,11 +1009,21 @@ function toCsv() {
   const rows = [header];
   for (const image of state.images) {
     for (const object of image.objects) {
+      const speciesCandidate = object.similarity?.speciesCandidate;
+      const nearest = object.similarity?.nearest;
       rows.push([
         image.name,
         object.index,
-        object.prediction.label,
-        object.prediction.scientificName || latinNameForLabel(object.prediction.label),
+        object.prediction.coarseLabel || object.prediction.label,
+        object.prediction.coarseLatinName || latinNameForLabel(object.prediction.label),
+        object.prediction.taxonomicRank || "",
+        speciesCandidate?.label || "",
+        speciesCandidate?.scientificName || "",
+        speciesCandidate?.score?.toFixed(4) || "",
+        nearest?.label || "",
+        nearest?.scientificName || "",
+        nearest?.taxonomicRank || "",
+        nearest?.score?.toFixed(4) || "",
         displayManualLabel(object.manualLabel),
         latinNameFromManualLabel(object.manualLabel),
         object.manualLabel,
@@ -946,9 +1052,10 @@ function serializeObject(object) {
     id: object.index,
     bbox: object.bbox,
     prediction: object.prediction,
+    similarity: object.similarity,
     manualLabel: object.manualLabel,
     manualLabelDisplay: displayManualLabel(object.manualLabel),
-    manualLatinName: latinNameFromManualLabel(object.manualLabel),
+    manualSpeciesLatinName: latinNameFromManualLabel(object.manualLabel),
     manualSpeciesId: speciesIdFromManualLabel(object.manualLabel),
     completeness: object.completeness,
     flags: object.flags,
@@ -971,7 +1078,102 @@ function speciesIdFromManualLabel(value) {
 }
 
 function latinNameFromManualLabel(value) {
-  return manualLabelLatinName(value, state.species) || latinNameForLabel(displayManualLabel(value));
+  return manualLabelLatinName(value, state.species);
+}
+
+function matchIfcbSample(features, prediction) {
+  if (!state.sampleFeatures.length || prediction.label === "碎片/残体") return null;
+  const candidateGroups = groupsForSimilarity(prediction);
+  const candidates = state.sampleFeatures.filter((sample) => {
+    if (!candidateGroups.length) return true;
+    return candidateGroups.some((group) => sample.major_group?.includes(group));
+  });
+  const pool = candidates.length ? candidates : state.sampleFeatures;
+  const nearest = bestFeatureMatch(features, pool, 0.5);
+  const speciesPool = pool.filter(isSpeciesRank);
+  const fallbackSpeciesPool = state.sampleFeatures.filter(isSpeciesRank);
+  const speciesCandidate = bestFeatureMatch(
+    features,
+    speciesPool.length ? speciesPool : fallbackSpeciesPool,
+    SPECIES_CANDIDATE_MIN_SCORE
+  );
+  if (!nearest && !speciesCandidate) return null;
+  return {
+    nearest,
+    speciesCandidate,
+  };
+}
+
+function bestFeatureMatch(features, samples, minScore) {
+  let best = null;
+  for (const sample of samples) {
+    const score = featureSimilarity(features, sample.features);
+    if (!best || score > best.score) {
+      best = { ...sample, score };
+    }
+  }
+  if (!best || best.score < minScore) return null;
+  return {
+    speciesId: best.species_id,
+    label: best.label,
+    scientificName: best.scientific_name,
+    taxonomicRank: best.taxonomic_rank,
+    rankLabel: rankLabel(best.taxonomic_rank),
+    majorGroup: best.major_group,
+    image: best.image,
+    score: best.score
+  };
+}
+
+function applySimilarityPrediction(prediction, similarity) {
+  const nearest = similarity?.nearest || null;
+  const speciesCandidate = similarity?.speciesCandidate || null;
+  prediction.label = prediction.coarseLabel || prediction.label;
+  prediction.group = prediction.coarseGroup || prediction.group;
+  prediction.ifcbLabel = nearest?.label || "";
+  prediction.ifcbScientificName = nearest?.scientificName || "";
+  prediction.ifcbRank = nearest?.taxonomicRank || "";
+  prediction.ifcbScore = nearest?.score || 0;
+  prediction.ifcbSpeciesLabel = speciesCandidate?.label || "";
+  prediction.ifcbSpeciesScientificName = speciesCandidate?.scientificName || "";
+  prediction.ifcbSpeciesScore = speciesCandidate?.score || 0;
+  prediction.scientificName = "";
+  prediction.taxonomicRank ||= "coarse";
+  if (speciesCandidate && speciesCandidate.score >= SPECIES_AUTO_PROMOTE_SCORE) {
+    prediction.label = speciesCandidate.label;
+    prediction.group = speciesCandidate.majorGroup || prediction.group;
+    prediction.scientificName = speciesCandidate.scientificName;
+    prediction.taxonomicRank = "species";
+    prediction.confidence = clamp(Math.max(prediction.confidence, speciesCandidate.score), 0.05, 0.95);
+    if (!prediction.reasons.includes("IFCB 样本相似度种级候选")) {
+      prediction.reasons.push("IFCB 样本相似度种级候选");
+    }
+  }
+}
+
+function groupsForSimilarity(prediction) {
+  const text = `${prediction.group || ""} ${prediction.label || ""}`;
+  if (text.includes("硅藻")) return ["硅藻"];
+  if (text.includes("甲藻")) return ["甲藻"];
+  if (text.includes("绿藻")) return ["绿藻", "裸藻", "鞭毛藻", "定鞭藻", "颗石藻"];
+  if (text.includes("蓝藻")) return ["蓝藻"];
+  if (text.includes("原生") || text.includes("纤毛")) return ["纤毛虫", "变形虫"];
+  if (text.includes("鞭毛")) return ["鞭毛藻"];
+  if (text.includes("浮游动物") || text.includes("动物幼体")) return ["浮游动物"];
+  return [];
+}
+
+function rankLabel(rank) {
+  const labels = {
+    species: "种级",
+    genus_or_morphotype: "属/形态型",
+    morphotype: "形态型",
+    mixed: "混合",
+    non_taxon: "非生物",
+    non_plankton: "非浮游生物",
+    order_or_morphotype: "目/形态型"
+  };
+  return labels[rank] || rank || "未知层级";
 }
 
 function download(filename, content, type) {

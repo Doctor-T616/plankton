@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import re
 import shutil
 from pathlib import Path
@@ -15,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATASET_BASE = ROOT / "数据集"
 SPECIES_CSV = ROOT / "data" / "species.csv"
 DATASET_INDEX_JSON = ROOT / "data" / "ifcb_datasets.json"
+SAMPLE_FEATURES_JSON = ROOT / "data" / "ifcb_sample_features.json"
 DATASET_YEAR_TEMPLATE = "ifcb_dataset_{year}.json"
 SAMPLE_BASE = ROOT / "public" / "dataset_samples"
 DEFAULT_YEARS = tuple(str(year) for year in range(2006, 2015))
@@ -111,6 +113,29 @@ GROUP_RULES = [
     ("zooplankton", "浮游动物", "morphotype"),
 ]
 
+SPECIES_RANK_OVERRIDES = {
+    "Chaetoceros_didymus": "species",
+    "Emiliania_huxleyi": "species",
+    "Guinardia_delicatula": "species",
+    "Guinardia_flaccida": "species",
+    "Guinardia_striata": "species",
+    "Heterocapsa_triquetra": "species",
+    "Laboea_strobila": "species",
+    "Leegaardiella_ovalis": "species",
+    "Leptocylindrus_mediterraneus": "species",
+    "Parvicorbicula_socialis": "species",
+    "Pseudochattonella_farcimen": "species",
+    "Pyramimonas_longicauda": "species",
+    "Strombidium_capitatum": "species",
+    "Strombidium_conicum": "species",
+    "Strombidium_inclinatum": "species",
+    "Strombidium_oculatum": "species",
+    "Strombidium_wulffi": "species",
+    "Tiarina_fusus": "species",
+    "Tontonia_appendiculariformis": "species",
+    "Tontonia_gracillima": "species",
+}
+
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -146,6 +171,13 @@ def local_dataset_path(path: Path) -> str:
 
 
 def infer_group(label: str) -> tuple[str, str]:
+    if label in SPECIES_RANK_OVERRIDES:
+        group, _rank = infer_group_without_override(label)
+        return group, SPECIES_RANK_OVERRIDES[label]
+    return infer_group_without_override(label)
+
+
+def infer_group_without_override(label: str) -> tuple[str, str]:
     text = label.lower()
     for pattern, group, rank in GROUP_RULES:
         if pattern in text:
@@ -159,7 +191,7 @@ def read_species() -> list[dict[str, str]]:
 
 
 def write_species(rows: list[dict[str, str]]) -> None:
-    with SPECIES_CSV.open("w", encoding="utf-8", newline="") as handle:
+    with SPECIES_CSV.open("w", encoding="utf-8", newline="\n") as handle:
         writer = csv.DictWriter(handle, fieldnames=SPECIES_FIELDS)
         writer.writeheader()
         writer.writerows(rows)
@@ -185,6 +217,57 @@ def copy_samples(files: list[Path], year: str, label: str, limit: int) -> list[s
     return sample_paths
 
 
+def image_features(path: Path) -> dict[str, float] | None:
+    try:
+        from PIL import Image, ImageFilter
+    except ImportError:
+        return None
+
+    with Image.open(path).convert("L") as image:
+        width, height = image.size
+        if width == 0 or height == 0:
+            return None
+        small = image.copy()
+        small.thumbnail((64, 64))
+        blurred = small.filter(ImageFilter.BoxBlur(1))
+        pixels = list(blurred.getdata())
+        if not pixels:
+            return None
+        mean = sum(pixels) / len(pixels)
+        variance = sum((value - mean) ** 2 for value in pixels) / len(pixels)
+        dark = sum(1 for value in pixels if value < 180) / len(pixels)
+        very_dark = sum(1 for value in pixels if value < 100) / len(pixels)
+        bbox = blurred.point(lambda value: 255 if value < 230 else 0).getbbox()
+        if bbox:
+            box_width = max(1, bbox[2] - bbox[0])
+            box_height = max(1, bbox[3] - bbox[1])
+            extent = (box_width * box_height) / (small.width * small.height)
+            bbox_aspect = max(box_width, box_height) / max(1, min(box_width, box_height))
+        else:
+            extent = 0
+            bbox_aspect = 1
+        thumb = []
+        thumb_image = image.copy()
+        thumb_image.thumbnail((64, 64))
+        if bbox:
+            cropped = blurred.crop(bbox).resize((8, 8))
+        else:
+            cropped = thumb_image.resize((8, 8))
+        thumb = [value / 255 for value in cropped.getdata()]
+        return {
+            "width": width,
+            "height": height,
+            "aspect_ratio": max(width, height) / max(1, min(width, height)),
+            "mean_intensity": mean,
+            "contrast": math.sqrt(variance),
+            "dark_fraction": dark,
+            "very_dark_fraction": very_dark,
+            "bbox_extent": extent,
+            "bbox_aspect_ratio": bbox_aspect,
+            "thumbnail": thumb,
+        }
+
+
 def import_year(year: str, samples_per_class_year: int) -> dict:
     dataset_root = DATASET_BASE / year
     if not dataset_root.exists():
@@ -195,6 +278,12 @@ def import_year(year: str, samples_per_class_year: int) -> dict:
         files = image_files(folder)
         label = folder.name
         group, rank = infer_group(label)
+        sample_paths = copy_samples(files, year, label, samples_per_class_year) if files else []
+        sample_features = []
+        for sample_path in sample_paths:
+            features = image_features(ROOT / sample_path)
+            if features:
+                sample_features.append({"image": sample_path, "features": features})
         classes.append(
             {
                 "label": label,
@@ -204,7 +293,8 @@ def import_year(year: str, samples_per_class_year: int) -> dict:
                 "taxonomic_rank": rank,
                 "image_count": len(files),
                 "local_path": local_dataset_path(folder),
-                "sample_images": copy_samples(files, year, label, samples_per_class_year) if files else [],
+                "sample_images": sample_paths,
+                "sample_features": sample_features,
             }
         )
 
@@ -250,6 +340,7 @@ def merge_class_records(year_records: list[dict]) -> list[dict]:
             merged["year_counts"][year_record["year"]] = item["image_count"]
             merged["local_paths"][year_record["year"]] = item["local_path"]
             merged["sample_images"].extend(item["sample_images"])
+            merged.setdefault("sample_features", []).extend(item.get("sample_features", []))
     return sorted(by_label.values(), key=lambda item: item["label"].lower())
 
 
@@ -310,6 +401,24 @@ def write_index(year_records: list[dict]) -> None:
         json.dumps(payload, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
+    feature_payload = {
+        "feature_version": 1,
+        "dataset_id": payload["dataset_id"],
+        "samples": [
+            {
+                "species_id": item["species_id"],
+                "label": item["label"],
+                "scientific_name": item["scientific_name"],
+                "taxonomic_rank": item["taxonomic_rank"],
+                "major_group": item["major_group"],
+                "image": sample["image"],
+                "features": sample["features"],
+            }
+            for item in merged_classes
+            for sample in item.get("sample_features", [])
+        ],
+    }
+    SAMPLE_FEATURES_JSON.write_text(json.dumps(feature_payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def main() -> None:
@@ -322,6 +431,7 @@ def main() -> None:
     print(f"Indexed images: {sum(record['image_count'] for record in year_records)}")
     print(f"Web sample images: {sum(len(item['sample_images']) for record in year_records for item in record['classes'])}")
     print(f"Wrote: {DATASET_INDEX_JSON}")
+    print(f"Wrote: {SAMPLE_FEATURES_JSON}")
 
 
 if __name__ == "__main__":

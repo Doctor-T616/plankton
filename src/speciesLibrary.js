@@ -19,6 +19,16 @@ export async function loadDatasetLibrary(path = "./data/ifcb_datasets.json") {
   }
 }
 
+export async function loadSampleFeatureLibrary(path = "./data/ifcb_sample_features.json") {
+  try {
+    const response = await fetch(path);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return await response.json();
+  } catch {
+    return { samples: [] };
+  }
+}
+
 export function parseSpeciesCsv(text) {
   const rows = parseCsv(text.trim());
   if (rows.length < 2) return [];
@@ -34,10 +44,22 @@ export function speciesDisplayName(species) {
   return `${chinese} / ${species.scientific_name}`;
 }
 
+export function isSpeciesRank(record) {
+  return record?.taxonomic_rank === "species" && isBinomialScientificName(record.scientific_name);
+}
+
+export function isBinomialScientificName(value) {
+  return /^[A-Z][a-z]+ [a-z][a-z-]+$/.test(String(value || "").trim());
+}
+
 export function candidateSpeciesForPrediction(species, prediction) {
   const groups = groupsForPrediction(prediction);
   if (!groups.length) return [];
   return species.filter((item) => groups.some((group) => taxonMatches(item, group)));
+}
+
+export function speciesRankCandidatesForPrediction(species, prediction) {
+  return candidateSpeciesForPrediction(species, prediction).filter(isSpeciesRank);
 }
 
 export function groupsForPrediction(prediction) {
@@ -68,12 +90,10 @@ export function manualLabelLatinName(value, species) {
   if (!value) return "";
   if (value.startsWith("species:")) {
     const speciesId = value.slice("species:".length);
-    return species.find((item) => item.species_id === speciesId)?.scientific_name || "";
+    const record = species.find((item) => item.species_id === speciesId);
+    return isSpeciesRank(record) ? record.scientific_name : "";
   }
-  if (value.startsWith("taxon:")) {
-    return latinNameForTaxon(value.slice("taxon:".length));
-  }
-  return latinNameForTaxon(value);
+  return "";
 }
 
 export function latinNameForTaxon(label) {
