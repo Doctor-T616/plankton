@@ -13,7 +13,7 @@ const state = {
   selectedObjectId: null,
   taxa: [...DEFAULT_TAXA],
   species: [],
-  dataset2014: null,
+  ifcbDataset: null,
   speciesSearch: "",
   settings: {
     sensitivity: 58,
@@ -68,7 +68,7 @@ loadSpeciesLibrary().then((species) => {
   render();
 });
 loadDatasetLibrary().then((dataset) => {
-  state.dataset2014 = dataset;
+  state.ifcbDataset = dataset;
   render();
 });
 
@@ -757,13 +757,13 @@ function renderLibrary() {
 }
 
 function renderDatasetPanel() {
-  if (!state.dataset2014) {
+  if (!state.ifcbDataset) {
     els.datasetPanel.innerHTML = "";
     return;
   }
 
   const query = state.speciesSearch.toLowerCase();
-  const classes = state.dataset2014.classes || [];
+  const classes = state.ifcbDataset.classes || [];
   const visibleClasses = classes.filter((item) => {
     if (!query) return true;
     return [
@@ -782,14 +782,17 @@ function renderDatasetPanel() {
   const topGroups = [...groupCounts.entries()]
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh-Hans-CN"))
     .slice(0, 8);
+  const yearSummary = (state.ifcbDataset.year_summaries || [])
+    .map((item) => `${item.year}: ${formatInteger(item.image_count)}`)
+    .join(" · ");
 
   els.datasetPanel.innerHTML = `
     <div class="dataset-summary">
       <div>
-        <strong>IFCB 2014 数据集</strong>
-        <span>${state.dataset2014.class_count} 类 · ${formatInteger(state.dataset2014.image_count)} 张本地图片 · ${totalSamples} 张在线样本</span>
+        <strong>IFCB ${state.ifcbDataset.years?.[0] || ""}-${state.ifcbDataset.years?.at(-1) || ""} 数据集</strong>
+        <span>${state.ifcbDataset.class_count} 类 · ${formatInteger(state.ifcbDataset.image_count)} 张本地图片 · ${totalSamples} 张在线样本</span>
       </div>
-      <p>完整图片保留在本机路径：${escapeHtml(state.dataset2014.local_root || "")}</p>
+      <p>${escapeHtml(yearSummary)}</p>
       <div class="dataset-groups">
         ${topGroups.map(([group, count]) => `<span>${escapeHtml(group)} ${count}</span>`).join("")}
       </div>
@@ -838,7 +841,7 @@ function renderSpeciesList() {
 }
 
 function datasetClassForSpecies(speciesId) {
-  return state.dataset2014?.classes?.find((item) => item.species_id === speciesId) || null;
+  return state.ifcbDataset?.classes?.find((item) => item.species_id === speciesId) || null;
 }
 
 function renderDatasetClassCard(item) {

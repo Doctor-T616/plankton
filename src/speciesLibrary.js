@@ -9,7 +9,7 @@ export async function loadSpeciesLibrary(path = "./data/species.csv") {
   }
 }
 
-export async function loadDatasetLibrary(path = "./data/dataset_2014.json") {
+export async function loadDatasetLibrary(path = "./data/ifcb_datasets.json") {
   try {
     const response = await fetch(path);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);

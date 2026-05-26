@@ -36,12 +36,13 @@ https://<你的用户名>.github.io/<仓库名>/
 
 当前版本不会把上传的图片发送到服务器；图片分割、规则识别、人工复核和导出都在浏览器端完成。
 
-## 2014 数据集发布策略
+## IFCB 2006-2014 数据集发布策略
 
-`数据集/2014` 全量图片约 1.6G，不建议直接放进 GitHub Pages。当前部署会包含：
+`数据集/2006` 到 `数据集/2014` 全量图片约数十 GB，不建议直接放进 GitHub Pages。当前部署会包含：
 
 - `data/species.csv`: 合并后的类别/物种库。
-- `data/dataset_2014.json`: 2014 数据集类别统计和本地路径。
-- `public/dataset_samples/2014/`: 每类最多 3 张代表样本图。
+- `data/ifcb_datasets.json`: 2006-2014 数据集总索引、年度统计和本地相对路径。
+- `data/ifcb_dataset_<year>.json`: 单年类别统计。
+- `public/dataset_samples/<year>/`: 每年每类最多 1 张代表样本图。
 
-完整训练数据保留在本地 `数据集/2014`，并通过 `.gitignore` 排除。
+完整训练数据保留在本地 `数据集/`，并通过 `.gitignore` 排除。
